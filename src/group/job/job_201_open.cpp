@@ -1,5 +1,7 @@
 /*
- *  \author ...
+ *  \author: 76639 Filipe Tavares de Sousa
+ *  
+ *  \date November, 2025
  */
 
 #include "job.h"
@@ -16,7 +18,9 @@ namespace group
     void jobOpen()
     {
         /* TODO POINT: Replace next instruction with your code */
-        throw Exception(ENOSYS, __func__);
+       	require(jobHead == JOB_UNDEF_NODE, "JOB module must be closed");
+        jobHead = NULL;
+        //throw Exception(ENOSYS, __func__);
     }
 
 // ================================================================================== //
