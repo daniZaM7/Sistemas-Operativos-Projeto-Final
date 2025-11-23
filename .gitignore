@@ -7,3 +7,4 @@ lib
 bin
 src/main.cpp
 .vscode
+check

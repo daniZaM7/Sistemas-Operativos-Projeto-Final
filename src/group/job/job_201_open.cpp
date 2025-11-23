@@ -15,8 +15,7 @@ namespace group
 
     void jobOpen()
     {
-        /* TODO POINT: Replace next instruction with your code */
-        throw Exception(ENOSYS, __func__);
+        jobHead = NULL;
     }
 
 // ================================================================================== //
