@@ -25,7 +25,7 @@
  *  - the job ID, a 8 hexadecimal digits number
  *  - the time of submission, a real number
  *  - the time of conclusion, a real number
- *  - the burst profile, an array of real numbers 
+ *  - the burst profile, an array of real numbers
  *  - an index, indicating the next burst to be processed
  */
 struct JobNode
@@ -48,7 +48,7 @@ struct JobNode
 /**
  * \brief Key values to specify a field value to get/set
  */
-enum JobField { 
+enum JobField {
     JobSubmissionTime, ///< submition time
     JobFinishTime, ///< finish time
     JobMemSize, ///< memory size
@@ -68,7 +68,7 @@ extern JobNode *jobHead;       ///< Pointer to head of queue
 /**
  * \brief Opens the module, initializing the internal data structure
  * \details
- *  The module's internal data structure, defined in file \c frontend/job.cpp, 
+ *  The module's internal data structure, defined in file \c frontend/job.cpp,
  *  must be initialized properly.
  *
  */
@@ -90,7 +90,7 @@ void jobClose();
  * \brief Prints the internal state of the module
  * \details
  *  - The queue elements should be printed.
- *  - The format of the output depends on parameter \c csv: 
+ *  - The format of the output depends on parameter \c csv:
  *    if it is \c true, CSV, using semi-colon as field separator, should be used;
  *    otherwise, a more human-readable format should be used.
  *  - In case of an error, an appropriate exception must be thrown.
@@ -111,11 +111,11 @@ void jobPrint(FILE *fout, bool csv = false);
  *  - In case of a system error, the \c errno error number should be thrown
  *  - If case of other erros, the EINVAL error number should be thrwon
  *  - All exceptions must be of the type defined in this project (Exception).
- *  
+ *
  * \param [in] jid ID of the new job
  * \param [in] submissionTime Time at which the job will arrive to the system
  * \param [in] memSize Amount of memory required by the job
- * \param [in] burstProfile Pointer to an array of JOB_MAX_BURSTS cells containing the profile. 
+ * \param [in] burstProfile Pointer to an array of JOB_MAX_BURSTS cells containing the profile.
  */
 void jobInsert(uint32_t jid, double submissionTime, uint32_t memSize, double *burstProfile);
 
@@ -126,12 +126,12 @@ void jobInsert(uint32_t jid, double submissionTime, uint32_t memSize, double *bu
  * \details
  *  - The \c value pointer is a generic pointer and must be casted depending on the data \c field accessed.
  *  - In case of JobNextBurstDuration, the value returned may be:<br>
- *    -- a positive value, representing the duration of an IO-burst or a CPU-burst, 
+ *    -- a positive value, representing the duration of an IO-burst or a CPU-burst,
  *       except for the last one;<br>
  *    -- a negative value, whose absolute value represents the duration of the last CPU-burst;<br>
  *    -- 0, indicating there is no burst at the given index.
  *
- * \param [in] jid ID of the job 
+ * \param [in] jid ID of the job
  * \param [in] field The field whose value is requested
  * \param [out] value Pointer to the recipient where the requested value is to be stored
  */
@@ -148,7 +148,7 @@ void jobGet(uint32_t jid, JobField field, void *value);
  *  - The \c value pointer is a generic pointer and must be casted depending on the data \c field accessed.
  *  - All exceptions must be of the type defined in this project (Exception).
  *
- * \param [in] jid ID of the job 
+ * \param [in] jid ID of the job
  * \param [in] field The field whose value is requested
  * \param [in] value Pointer to the recipient where the new value is stored
  */

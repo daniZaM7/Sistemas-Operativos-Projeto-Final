@@ -28,7 +28,7 @@ In a terminal,
 cd «your-repo-directory»
 cd somm25nm
 cd src
-ln -s job_test.cpp main.cpp
+ln -sf job_test.cpp main.cpp
 ```
 
 The previous step is mandatory considering the main CMakeLists.txt provided, the one in the `src` directory.

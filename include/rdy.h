@@ -2,8 +2,8 @@
 /**
  * \defgroup rdy RDY Ready-to-Run Process Queue
  *
- * \details 
- *   At the time a job is admitted to the pool of active processes, 
+ * \details
+ *   At the time a job is admitted to the pool of active processes,
  *   a new process is created to execute the job.
  *   The state of this new process depends on memory availability.
  *   If, its logical address space was stored in main memory, the process goes to the READY state,
@@ -17,7 +17,7 @@
  *   The supporting data structure of the module is a single linked list implemented from scratch in this module, where:
  *   - List elements are kept sorted in ascending order of burst duration
  *
- * \note The use of functions from the **Standard Template Library** are forbidden by default 
+ * \note The use of functions from the **Standard Template Library** are forbidden by default
  *   unless previously agreed with teachers
  *
  *  \author Artur Pereira - 2025
@@ -71,7 +71,7 @@ extern RdySchedulingPolicy rdyPolicy;   ///< Scheduling policy in use
 /**
  * \brief Opens the module, initializing the internal data structure
  * \details
- *   - The module's internal data structure, defined in file \c frontend/rdy.cpp, 
+ *   - The module's internal data structure, defined in file \c frontend/rdy.cpp,
  *     should be initialized properly
  *
  * \param [in] policy Sceduling policy to be used
@@ -102,7 +102,7 @@ void rdyClose();
  *  - In case of an error, an appropriate exception must be thrown.
  *  - All exceptions must be of the type defined in this project (Exception).
  *
- * \param [in] fout File stream where to send output 
+ * \param [in] fout File stream where to send output
  * \param [in] csv Flag indicating, if true, that output should be in CSV format
  */
 void rdyPrint(FILE *fout, bool csv = false);
@@ -116,7 +116,7 @@ void rdyPrint(FILE *fout, bool csv = false);
  *  - List elements should be kept sorted in ascending order of burst duration.
  *  - If an anomalous situation occurs, an appropriate exception must be thrown.
  *  - All exceptions must be of the type defined in this project (Exception).
- *  
+ *
  * \param [in] pid Id of the process associated to the event
  * \param [in] curTime The current time
  * \param [in] runTime Estimated time the process will take to run the next CPU burst
@@ -137,6 +137,15 @@ void rdyInsert(uint16_t pid, double curTime, double runTime);
  * \return The PID of the process retrieveed from the list; 0 if list is empty
  */
 uint16_t rdyRetrieve(double curTime);
+
+// ================================================================================== //
+
+/**
+ * \brief Inform about the emptiness of the queue
+ * \remarks NOT TO BE IMPLEMENTED BY GROUP
+ * \return \c true if empty; \c false otherwise
+ */
+bool rdyIsEmpty();
 
 // ================================================================================== //
 

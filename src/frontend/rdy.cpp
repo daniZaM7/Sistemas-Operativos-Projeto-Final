@@ -28,6 +28,7 @@ namespace binary {
     void rdyPrint(FILE *fout, bool csv = false);
     void rdyInsert(uint16_t pid, double curTime, double runTime);
     uint16_t rdyRetrieve(double curTime);
+    bool rdyIsEmpty();
 }
 
 namespace group {
@@ -36,6 +37,7 @@ namespace group {
     void rdyPrint(FILE *fout, bool csv = false);
     void rdyInsert(uint16_t pid, double curTime, double runTime);
     uint16_t rdyRetrieve(double curTime);
+    bool rdyIsEmpty();
 }
 
 // ================================================================================== //
@@ -136,3 +138,20 @@ uint16_t rdyRetrieve(double curTime)
 
 // ================================================================================== //
 
+bool rdyIsEmpty()
+{
+    require(rdyHead != RDY_UNDEF_NODE, "Module must be open");
+
+    if (soBinSelected(506))
+    {
+        soProbe(SOPROBE_RED, 506, "%s()\n", __func__);
+        return binary::rdyIsEmpty();
+    }
+    else
+    {
+        soProbe(SOPROBE_GREEN, 506, "%s()\n", __func__);
+        return binary::rdyIsEmpty();
+    }
+}
+
+// ================================================================================== //

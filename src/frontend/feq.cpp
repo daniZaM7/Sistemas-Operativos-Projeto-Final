@@ -95,7 +95,7 @@ void feqPrint(FILE *fout, bool csv)
 
 void feqInsert(double time, FeqEventType type, uint32_t xid)
 {
-    require(type >= SUBMIT and type <= EXIT, "Invalid value for parameter 'type'");
+    require(type >= SUBMIT and type <= DELETE, "Invalid value for parameter 'type'");
     require(time >= 0, "Invalid valur for parameter 'time'");
 
     const char *tas = "Invalid type";
@@ -111,6 +111,7 @@ void feqInsert(double time, FeqEventType type, uint32_t xid)
         case SUSPEND: tas = "SUSPEND"; break;
         case ACTIVATE: tas = "ACTIVATE"; break;
         case EXIT: tas = "EXIT"; break;
+        case DELETE: tas = "DELETE"; break;
     }
 
     if (soBinSelected(404))

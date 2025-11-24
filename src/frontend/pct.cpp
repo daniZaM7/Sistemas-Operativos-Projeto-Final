@@ -16,7 +16,7 @@
  * This set of supporting variables is NOT changeable
  */
 PctNode **pctTable = PCT_UNDEF_TABLE;
-uint16_t pctLastPid = 0; // PID assigned to the last admitted job
+uint16_t pctLastPid = 0; // PID assigned to the last accepted job
 uint16_t pctPidBase = 0; // Lowest PID value
 uint16_t pctPidCount = 0; // Maximum number of processes allowed
 
@@ -29,6 +29,7 @@ namespace binary {
     uint16_t pctNew(uint32_t jid);
     void pctGet(uint16_t pid, PctField field, void *value);
     void pctSet(uint16_t pid, PctField field, void *value);
+    void pctDelete(uint16_t pid);
 }
 
 namespace group {
@@ -38,6 +39,7 @@ namespace group {
     uint16_t pctNew(uint32_t jid);
     void pctGet(uint16_t pid, PctField field, void *value);
     void pctSet(uint16_t pid, PctField field, void *value);
+    void pctDelete(uint16_t pid);
 }
 
 // ================================================================================== //
@@ -171,6 +173,25 @@ void pctSet(uint16_t pid, PctField field, void *value)
     {
         soProbe(306, "%s(%hu,%s,%p)\n", __func__, pid, fas, value);
         group::pctSet(pid, field, value);
+    }
+}
+
+// ================================================================================== //
+
+void pctDelete(uint16_t pid)
+{
+    require(pctPidCount != 0 and pctPidBase != 0 and pctTable != PCT_UNDEF_TABLE, "Module must be open");
+    require(pid >= pctPidBase and pid < pctPidBase + pctPidCount, "Invalid PID");
+
+    if (soBinSelected(307))
+    {
+        soProbe(SOPROBE_RED, 307, "%s(%hu)\n", __func__, pid);
+        binary::pctDelete(pid);
+    }
+    else
+    {
+        soProbe(307, "%s(%hu)\n", __func__, pid);
+        binary::pctDelete(pid);
     }
 }
 

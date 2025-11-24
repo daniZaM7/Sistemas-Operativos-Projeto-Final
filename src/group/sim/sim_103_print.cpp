@@ -9,7 +9,7 @@
 
 namespace group 
 {
-    void simPrint(FILE *fout, SimPrintSatellites which, bool csv)
+    void simPrint(FILE *fout, uint32_t which, bool csv)
     {
         /* TODO POINT: Replace next instruction with your code */
         throw Exception(ENOSYS, __func__);

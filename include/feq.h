@@ -2,7 +2,7 @@
 /**
  * \defgroup feq FEQ - Future Event Queue
  *
- * \details 
+ * \details
  *   Several different types of events make the system evolve:
  *   SUBMIT, ADMIT, DISPATCH, WAIT_EVENT, EVENT_OCCURS, EXIT, ACTIVATE, SUSPEND, TIMEOUT, and PREEMPT.
  *
@@ -15,10 +15,11 @@
  *   - the type of event, one of the above referred;
  *   - the identification of the process, job or processor associated to the event;
  *   - a pointer to the next node.
- *   
+ *
  *   The queue must be kept sorted, according to the following criteria:
  *   - the queue tuples should be sorted in ascending order of event time;
- *   - for tuples with the same time stamp, WAIT_EVENT, EXIT, TIMEOUT and PREEMPT events 
+ *   - for tuples with the same time stamp, DISPATCH events should appear first
+ *   - otherwise, WAIT_EVENT, EXIT, TIMEOUT and PREEMPT events
  *     should appear before other types of events;
  *   - otherwise, order of insertion should be preserved.
  *
@@ -36,7 +37,7 @@
  * \brief Possible types of future events
  * \details
  */
-enum FeqEventType { 
+enum FeqEventType {
     SUBMIT,
     ADMIT,
     DISPATCH,
@@ -46,7 +47,8 @@ enum FeqEventType {
     EVENT_OCCURS,
     SUSPEND,
     ACTIVATE,
-    EXIT
+    EXIT,
+    DELETE
 };
 
 // ================================================================================== //
@@ -58,13 +60,13 @@ enum FeqEventType {
  *   - the type of the event, being one of SUBMISSION, RUNOUT or IOCOMPLETION
  *   - the identification of the job (in case of SUBMISSION) or process (other cases) producing the event
  *   - the time at which the event will occur
- *   
+ *
  */
 struct FeqNode
 {
     double time;     ///< The time at which the event will occur
-    FeqEventType type;   ///< The type of event 
-    uint32_t xid;    ///< Identification of the process/job producing the event 
+    FeqEventType type;   ///< The type of event
+    uint32_t xid;    ///< Identification of the process/job/processor related to the event
     FeqNode *next;   ///< Pointer to next node
 };
 
@@ -79,7 +81,7 @@ extern FeqNode *feqHead;       ///< Pointer to head of queue
 /**
  * \brief Opens the module, initializing the internal data structure
  * \details
- *   The module's internal data structure, defined in file \c frontend/feq.cpp, 
+ *   The module's internal data structure, defined in file \c frontend/feq.cpp,
  *   should be initialized properly.
  *
  *   This is a quite trivial function.
@@ -110,7 +112,7 @@ void feqClose();
  *  - In case of an error, an appropriate exception must be thrown.
  *  - All exceptions must be of the type defined in this project (Exception).
  *
- * \param [in] fout File stream where to send output 
+ * \param [in] fout File stream where to send output
  * \param [in] csv Flag indicating, if true, that output should be in CSV format
  */
 void feqPrint(FILE *fout, bool csv = false);
@@ -128,7 +130,7 @@ void feqPrint(FILE *fout, bool csv = false);
  *  The following must be considered:
  *  - If an anomalous situation occurs, an appropriate exception must be thrown.
  *  - All exceptions must be of the type defined in this project (Exception).
- *  
+ *
  * \param [in] time The time at which the event will occur
  * \param [in] type The type of event
  * \param [in] xid ID of the job/process producing the event
