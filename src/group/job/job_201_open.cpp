@@ -1,11 +1,12 @@
 /*
- *  \author: 76639 Filipe Tavares de Sousa
+ *  \author: 76639 - Filipe Tavares de Sousa (fsousa at ua dot pt)
  *  
  *  \date November, 2025
  */
 
 #include "job.h"
 #include "exception.h"
+#include "dbc.h"
 
 #include <stdint.h>
 #include <stdio.h>
