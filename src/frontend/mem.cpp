@@ -29,6 +29,7 @@ namespace binary {
     void memPrint(FILE *fout, MemPrintMode mode, bool csv = false);
     uint32_t memAlloc(uint32_t pid, uint32_t size);
     void memFree(uint32_t addr);
+    uint32_t memBiggestFreeBlock();
 }
 
 namespace group {
@@ -37,6 +38,7 @@ namespace group {
     void memPrint(FILE *fout, MemPrintMode mode, bool csv = false);
     uint32_t memAlloc(uint32_t pid, uint32_t size);
     void memFree(uint32_t addr);
+    uint32_t memBiggestFreeBlock();
 }
 
 // ================================================================================== //
@@ -115,12 +117,12 @@ uint32_t memAlloc(uint32_t pid, uint32_t size)
 
     if (soBinSelected(704))
     {
-        soProbe(SOPROBE_RED, 704, "%s(%#x)\n", __func__, size);
+        soProbe(SOPROBE_RED, 704, "%s(%hu, %#x)\n", __func__, pid, size);
         return binary::memAlloc(pid, size);
     }
     else
     {
-        soProbe(704, "%s(%#x)\n", __func__, size);
+        soProbe(704, "%s(%hu, %#x)\n", __func__, pid, size);
         return group::memAlloc(pid, size);
     }
 }
@@ -140,6 +142,25 @@ void memFree(uint32_t addr)
     {
         soProbe(705, "%s(%#x)\n", __func__, addr);
         return group::memFree(addr);
+    }
+}
+
+// ================================================================================== //
+
+uint32_t memBiggestFreeBlock()
+{
+    require(memBlocks != MEM_UNDEF_NODE and memFreeHead != MEM_UNDEF_NODE and memOccupiedHead != MEM_UNDEF_NODE, "Module must be open");
+
+    uint32_t fid = 706;
+    if (soBinSelected(fid))
+    {
+        soProbe(SOPROBE_RED, fid, "%s()\n", __func__);
+        return binary::memBiggestFreeBlock();
+    }
+    else
+    {
+        soProbe(704, "%s()\n", __func__);
+        return group::memBiggestFreeBlock();
     }
 }
 

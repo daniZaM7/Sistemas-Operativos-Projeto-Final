@@ -1,5 +1,7 @@
 /*
- *  \author ...
+ *  \author: 76639 Filipe Tavares de Sousa
+ *  
+ *  \date November, 2025
  */
 
 #include "job.h"

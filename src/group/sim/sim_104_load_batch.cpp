@@ -8,7 +8,7 @@
 
 namespace group
 {
-    void simLoadBatch(FILE *fin)
+    void simLoadBatch(FILE *fin, uint32_t maxMemSize)
     {
         /* TODO POINT: Replace next instruction with your code */
         throw Exception(ENOSYS, __func__);

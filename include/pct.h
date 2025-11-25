@@ -28,7 +28,7 @@
  * \brief Possible states a process can be
  * \details
  */
-enum PctProcessState { 
+enum PctProcessState {
     NEW,        ///< a new process was created (a transient state)
     RUNNING,    ///< the process is running (using a processor)
     BLOCKED,    ///< the process is blocked (waiting for the end of an I/O burst)
@@ -69,9 +69,9 @@ extern uint16_t pctPidCount; ///< Maximum number of user processes allowed
 /**
  * \brief Opens the module, initializing the internal data structure
  * \details
- *   The module's internal data structure, defined in file \c frontend/pct.cpp, 
+ *   The module's internal data structure, defined in file \c frontend/pct.cpp,
  *   should be initialized properly.
- *   
+ *
  *   - In case of a system error, the \c errno error number should be thrown
  *   - All exceptions must be of the type defined in this project (Exception)
  * \param [in] base Lowest PID value
@@ -110,9 +110,9 @@ void pctPrint(FILE *fout, bool csv = false);
 // ================================================================================== //
 
 /**
- * \brief Create a new entry and add it to the PCT queue 
+ * \brief Create a new entry and add it to the PCT queue
  * \details
- *  A new entry should be created and added to the linked-list that implements 
+ *  A new entry should be created and added to the linked-list that implements
  *  the process control table.
  *
  *  The following must be considered:
@@ -135,7 +135,7 @@ uint16_t pctNew(uint32_t jid);
  *   the \c value pointer is generic as \c field may be \c uint32_t or \c double.
  *   thus, a cast of the pointer to the proper type should be done.
  *
- * \param [in] pid id of the process 
+ * \param [in] pid id of the process
  * \param [in] field the field whose value is requested
  * \param [out] value pointer to the recipient where the requested value is to be stored
  */
@@ -149,11 +149,21 @@ void pctGet(uint16_t pid, PctField field, void *value);
  *   the \c value pointer is generic as \c field may be \c uint32_t or \c double.
  *   thus, a cast of the pointer to the proper type should be done.
  *
- * \param [in] pid id of the process 
+ * \param [in] pid id of the process
  * \param [in] field the field whose value is requested
  * \param [in] value pointer to the recipient where the new value is stored
  */
 void pctSet(uint16_t pid, PctField field, void *value);
+
+// ================================================================================== //
+
+/**
+ * \brief Release resources used by given PID
+ * \details
+ *  Release memory used by process control block
+ * \param [in] pid id of the process
+ */
+void pctDelete(uint16_t pid);
 
 // ================================================================================== //
 

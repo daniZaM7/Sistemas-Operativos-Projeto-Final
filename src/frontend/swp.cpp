@@ -28,6 +28,7 @@ namespace binary {
     void swpInsert(uint16_t pid, uint32_t size, bool blocked);
     uint16_t swpRetrieve(uint32_t sizeAvailable, bool blocked);
     void swpUnblock(uint16_t pid);
+    bool swpIsEmpty();
 }
 
 namespace group {
@@ -37,6 +38,7 @@ namespace group {
     void swpInsert(uint16_t pid, uint32_t size, bool blocked);
     uint16_t swpRetrieve(uint32_t sizeAvailable, bool blocked);
     void swpUnblock(uint16_t pid);
+    bool swpIsEmpty();
 }
 
 // ================================================================================== //
@@ -159,6 +161,24 @@ void swpUnblock(uint16_t pid)
     {
         soProbe(606, "%s(%hu)\n", __func__, pid);
         return group::swpUnblock(pid);
+    }
+}
+
+// ================================================================================== //
+
+bool swpIsEmpty()
+{
+    require(swpHead != SWP_UNDEF_NODE, "Module must be open");
+
+    if (soBinSelected(607))
+    {
+        soProbe(SOPROBE_RED, 607, "%s()\n", __func__);
+        return binary::swpIsEmpty();
+    }
+    else
+    {
+        soProbe(SOPROBE_GREEN, 607, "%s()\n", __func__);
+        return binary::swpIsEmpty();
     }
 }
 

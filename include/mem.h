@@ -5,7 +5,8 @@
  * \details
  *    Memory management follows a contiguous memory allocation approach with
  *    main memory being divided into a number of static partitions at system generation time.
- *    The address space of a process may be loaded into any free single partition of memory whose size is equal or greater size than the size required by the process.<br>
+ *    The address space of a process may be loaded into any free single partition of memory
+ *    whose size is equal or greater size than the size required by the process.<br>
  *
  *  - The whole memory is represented by an array of nodes, each one representing a block
  *  - A block is characterized by its log size, its start address, and the PID of a process, if in use
@@ -45,7 +46,7 @@ struct MemNode
 enum MemPrintMode {
     MemPrintGlobal, ///< Print state of every block
     MemPrintFree, ///< Print only free blocks
-    MemPrintOccupied ///< Print only occupied blocks 
+    MemPrintOccupied ///< Print only occupied blocks
 };
 
 // ================================================================================== //
@@ -61,7 +62,7 @@ extern MemNode *memOccupiedHead;    ///< Pointer to head of list of occupied blo
 /**
  * \brief Open the MEM module, initializing its internal data structure
  * \details
- *  The module's internal data structure, defined in file \c frontend/mem.cpp, 
+ *  The module's internal data structure, defined in file \c frontend/mem.cpp,
  *  should be initialized properly.<br>
  *  Main memory is divided into a fixed number of static partitions at system generation time.
  *  Not all partitions have the same size.
@@ -84,7 +85,7 @@ void memOpen(uint32_t initAddr, uint32_t minLogSize, uint32_t *sizes, uint32_t c
 // ================================================================================== //
 
 /**
- * \brief Free any dynamic memory allocated by the module 
+ * \brief Free any dynamic memory allocated by the module
  *   and reset supporting data structures to the close state
  */
 void memClose();
@@ -106,7 +107,7 @@ void memClose();
  *  - All exceptions must be of the type defined in this project (Exception).
  * \remarks See the result of the binary version, to replicate its behavior
  *
- * \param [in] fout File stream where to send output 
+ * \param [in] fout File stream where to send output
  * \param [in] mode Defines the kind of output to be produced
  * \param [in] csv Flag indicating, if true, that output should be in CSV format
  */
@@ -121,7 +122,7 @@ void memPrint(FILE *fout, MemPrintMode mode, bool csv = false);
  *
  * \param [in] pid PID of the process requesting memory
  * \param [in] size Amount of memory (not the log size) requested by the process
- * 
+ *
  * \return The reference index of block assigned to the process; 0 if none
  */
 uint32_t memAlloc(uint32_t pid, uint32_t size);
@@ -136,6 +137,14 @@ uint32_t memAlloc(uint32_t pid, uint32_t size);
  * \param [in] addr initial memory address of the block to be released
  */
 void memFree(uint32_t addr);
+
+// ================================================================================== //
+
+/**
+ * \brief Returns the size of the biggest free memory block
+ * \return The size of the biggest free block or 0 if none
+ */
+uint32_t memBiggestFreeBlock();
 
 // ================================================================================== //
 
