@@ -31,22 +31,11 @@ namespace group
         newNode->memSize = memSize;
         newNode->nextBurstIndex = 0;
         // Copy burst profile to newNode
-        int lastBI = -1;
-        int i=0;
-        for(;i < JOB_MAX_BURSTS; i++)
+        for(int i = 0; i < JOB_MAX_BURSTS; i++)
         {
             newNode->bursts[i] = burstProfile[i];
-            if(burstProfile[i] != 0.0)
-            {
-                lastBI = i;
-            }
         }
 
-        // Mark last burst as CPU burst (make it negative)
-        if (lastBI >= 0)
-        {
-            newNode->bursts[lastBI] = -newNode->bursts[lastBI];
-        }
         // Insert in sorted order based on jid
         if (jobHead == NULL || jobHead->jid > jid)
         {

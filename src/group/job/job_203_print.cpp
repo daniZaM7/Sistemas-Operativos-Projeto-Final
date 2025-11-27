@@ -59,11 +59,7 @@ namespace group
                         fprintf(fout, ",");
                     
                     }
-                    double val = curr_job->bursts[i];
-                    if(val<0){
-                        val = -val;
-                    }
-                    fprintf(fout, "%.1f", val);
+                    fprintf(fout, "%.1f", curr_job->bursts[i]);
                 }
                 fprintf(fout, "\n");
             }
