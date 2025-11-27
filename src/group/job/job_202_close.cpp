@@ -19,7 +19,7 @@ namespace group
 // ================================================================================== //
 
     void jobClose()
-    {
+    {   
         
         // Free all nodes in the queue
         JobNode *current = jobHead;
@@ -27,6 +27,7 @@ namespace group
         {
             JobNode *next = current->next;
             free(current);
+            //delete current;
             current = next;
         }
         

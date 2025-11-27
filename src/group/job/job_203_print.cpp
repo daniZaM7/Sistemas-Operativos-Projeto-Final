@@ -29,7 +29,7 @@ namespace group
             for (; curr_job != NULL; curr_job = curr_job->next)
             {
                 //print JID and Submission Time
-                fprintf(fout, "%08x;%.1f", curr_job->jid, curr_job->submissionTime);
+                fprintf(fout, "%08x;%.1f;", curr_job->jid, curr_job->submissionTime);
 
                 // Print Finish Time
                 // If finishTime is undefined, print "UNDEF"
@@ -43,7 +43,7 @@ namespace group
                     fprintf(fout, "%.1f;", curr_job->finishTime);
                 }
                 // Print memSize
-                fprintf(fout, "%05x;", curr_job->memSize);
+                fprintf(fout, "0x%05x;", curr_job->memSize);
                 // Print nextBurstIndex
                 fprintf(fout, "%u;", curr_job->nextBurstIndex);
                 // Print Profile
