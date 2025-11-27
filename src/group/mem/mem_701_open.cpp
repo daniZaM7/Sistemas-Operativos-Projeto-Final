@@ -4,8 +4,8 @@
 
 #include "mem.h"
 #include "exception.h"
-#include "dbc.h"
 
+#include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
 

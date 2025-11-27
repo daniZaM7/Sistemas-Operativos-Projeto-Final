@@ -92,7 +92,7 @@ namespace group
             }
             else
             {
-                printf("  block[%u]: addr: 0x%08x; size: %#x; pid: %u\n", i, b.addr, size, b.pid);
+                printf("  block[%u]: addr: 0x%08x; size: %#x; PID: %u\n", i, b.addr, size, b.pid);
             }
         }
     }

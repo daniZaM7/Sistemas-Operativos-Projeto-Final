@@ -7,13 +7,21 @@
 
 #include <stdio.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 namespace group
 {
     void memClose() 
     {
-        /* TODO POINT: Replace next instruction with your code */
-        throw Exception(ENOSYS, __func__);
+        /* Free all block */
+        free(memBlocks);
+
+        /* Close internal state */
+        memBlocks = MEM_UNDEF_NODE;
+        memBlockCount = 0;
+        memMinLogSize = 0;
+        memFreeHead = MEM_UNDEF_NODE;
+        memOccupiedHead= MEM_UNDEF_NODE;
     }
 } // end of namespace group
 
