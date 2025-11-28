@@ -26,6 +26,7 @@ namespace group
             throw (errno, __func__);
         }
 
+        memMinLogSize = minLogSize;
         memFreeHead = NULL;
         memOccupiedHead = NULL;
     }
