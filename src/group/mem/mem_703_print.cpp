@@ -10,109 +10,99 @@
 
 namespace group
 {
-    static void memPrintAllBlocks(FILE *fout, bool csv)
+    static void memPrintHeader(FILE *fout, MemPrintMode mode, bool csv)
     {
-        /* Print header */
         if (csv)
-            fprintf(fout, "index;address;size;pid\n");
-        else
-            fprintf(fout, "\nMEM module internal state: all blocks (%u):\n", memBlockCount);
-
-        /* Print nodes */
-        for (uint32_t i = 0; i < memBlockCount; i++)
         {
-            MemNode b = memBlocks[i];
-            uint32_t size = 1 << b.logSize;
+            fprintf(fout, "index;address;size");
+            if (mode != MemPrintFree)
+                fprintf(fout, ";pid");
+            fprintf(fout, "\n");
 
-            if (csv)
-            {
-                uint32_t size = 1 << b.logSize;
-                fprintf(fout, "%u;%#x;%#x;%u\n", i, b.addr, size, b.pid);
-            }
-            else
-            {
-                fprintf(fout, "  block[%u]: addr: 0x%08x; size: %#x; PID: ", i, b.addr, size);
+            return;
+        }
 
-                if (b.pid)
-                    fprintf(fout, "%u\n", b.pid);
-                else
-                    fprintf(fout, "(none)\n");
-            }
+        fprintf(fout, "\nMEM module internal state: ");
+
+        switch (mode)
+        {
+            case MemPrintGlobal:
+                fprintf(fout, "all blocks (%u):\n", memBlockCount);
+                break;
+            case MemPrintFree:
+                fprintf(fout, "only free blocks:\n");
+                break;
+            case MemPrintOccupied:
+                fprintf(fout, "only occupied blocks:\n");
+                break;
         }
     }
 
-    static void memPrintFreeBlocks(FILE *fout, bool csv)
+    static void memPrintBlockCSV(FILE *fout, MemNode* block, MemPrintMode mode)
     {
-        /* Print header */
-        if (csv)
-            fprintf(fout, "index;address;size\n");
+        uint32_t blockIndex = block - memBlocks;
+        uint32_t size = 1 << block->logSize;
+        fprintf(fout, "%u;%#x;%#x", blockIndex, block->addr, size);
+
+        if (mode == MemPrintFree)   /* We don't print PID on free mode */
+            fprintf(fout, "\n");
         else
-            fprintf(fout, "\nMEM module internal state: only free blocks:\n");
-
-        /* Print nodes */
-        for (uint32_t i = 0; i < memBlockCount; i++)
-        {
-            MemNode b = memBlocks[i];
-            uint32_t size = 1 << b.logSize;
-
-            if (b.pid) continue;
-
-            if (csv)
-            {
-                uint32_t size = 1 << b.logSize;
-                fprintf(fout, "%u;%#x;%#x\n", i, b.addr, size);
-            }
-            else
-            {
-                fprintf(fout, "  block[%u]: addr: 0x%08x; size: %#x\n", i, b.addr, size);
-            }
-        }
+            fprintf(fout, ";%u\n", block->pid);
     }
 
-    static void memPrintOccupiedBlocks(FILE *fout, bool csv)
+    static void memPrintBlockNormal(FILE *fout, MemNode* block, MemPrintMode mode)
     {
-        /* Print header */
-        if (csv)
-            fprintf(fout, "index;address;size;pid\n");
+        uint32_t blockIndex = block - memBlocks;
+        uint32_t size = 1 << block->logSize;
+
+        fprintf(fout, "  block[%u]: addr: 0x%08x; size: %#x", blockIndex,
+                block->addr, size);
+
+        if (mode == MemPrintFree)   /* if printing free block don't mention PID */
+            fprintf(fout, "\n");
+        else if (block->pid)
+            fprintf(fout, "; PID: %u\n", block->pid);
         else
-            fprintf(fout, "\nMEM module internal state: only occupied blocks:\n");
-
-        /* Print nodes */
-        for (uint32_t i = 0; i < memBlockCount; i++)
-        {
-            MemNode b = memBlocks[i];
-            uint32_t size = 1 << b.logSize;
-
-            if (!b.pid) continue;
-
-            if (csv)
-            {
-                uint32_t size = 1 << b.logSize;
-                fprintf(fout, "%u;%#x;%#x;%u\n", i, b.addr, size, b.pid);
-            }
-            else
-            {
-                fprintf(fout, "  block[%u]: addr: 0x%08x; size: %#x; PID: %u\n", i, b.addr,
-                        size, b.pid);
-            }
-        }
+            fprintf(fout, "; PID: (none)\n");
     }
 
-    void memPrint(FILE *fout, MemPrintMode mode, bool csv)
+    static void memPrintBlock(FILE *fout, MemNode* block, MemPrintMode mode, bool csv)
+    {
+        if (csv)
+            memPrintBlockCSV(fout, block, mode);
+        else
+            memPrintBlockNormal(fout, block, mode);
+
+    }
+
+    static bool memShouldPrintBlock(MemNode* block, MemPrintMode mode)
     {
         switch (mode)
         {
             case MemPrintGlobal:
-                memPrintAllBlocks(fout, csv);
-                break;
+                return true;
             case MemPrintFree:
-                memPrintFreeBlocks(fout, csv);
-                break;
+                return block->pid == 0;
             case MemPrintOccupied:
-                memPrintOccupiedBlocks(fout, csv);
-                break;
+                return block->pid != 0;
         }
 
+        return false;
+    }
+
+    void memPrint(FILE *fout, MemPrintMode mode, bool csv)
+    {
+        memPrintHeader(fout, mode, csv);
+
+        for (uint32_t i = 0; i < memBlockCount; i++)
+        {
+            MemNode* block = &memBlocks[i];
+
+            if (memShouldPrintBlock(block, mode))
+            {
+                memPrintBlock(fout, block, mode, csv);
+            }
+        }
     }
 } // end of namespace group
 
