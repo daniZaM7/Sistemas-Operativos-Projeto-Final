@@ -14,9 +14,9 @@ namespace group
     {
         /* Print header */
         if (csv)
-            printf("index;address;size;pid\n");
+            fprintf(fout, "index;address;size;pid\n");
         else
-            printf("\nMEM module internal state: all blocks (%u):\n", memBlockCount);
+            fprintf(fout, "\nMEM module internal state: all blocks (%u):\n", memBlockCount);
 
         /* Print nodes */
         for (uint32_t i = 0; i < memBlockCount; i++)
@@ -27,16 +27,16 @@ namespace group
             if (csv)
             {
                 uint32_t size = 1 << b.logSize;
-                printf("%u;%#x;%#x;%u\n", i, b.addr, size, b.pid);
+                fprintf(fout, "%u;%#x;%#x;%u\n", i, b.addr, size, b.pid);
             }
             else
             {
-                printf("  block[%u]: addr: 0x%08x; size: %#x; PID: ", i, b.addr, size);
+                fprintf(fout, "  block[%u]: addr: 0x%08x; size: %#x; PID: ", i, b.addr, size);
 
                 if (b.pid)
-                    printf("%u\n", b.pid);
+                    fprintf(fout, "%u\n", b.pid);
                 else
-                    printf("(none)\n");
+                    fprintf(fout, "(none)\n");
             }
         }
     }
@@ -45,9 +45,9 @@ namespace group
     {
         /* Print header */
         if (csv)
-            printf("index;address;size\n");
+            fprintf(fout, "index;address;size\n");
         else
-            printf("\nMEM module internal state: only free blocks:\n");
+            fprintf(fout, "\nMEM module internal state: only free blocks:\n");
 
         /* Print nodes */
         for (uint32_t i = 0; i < memBlockCount; i++)
@@ -60,11 +60,11 @@ namespace group
             if (csv)
             {
                 uint32_t size = 1 << b.logSize;
-                printf("%u;%#x;%#x\n", i, b.addr, size);
+                fprintf(fout, "%u;%#x;%#x\n", i, b.addr, size);
             }
             else
             {
-                printf("  block[%u]: addr: 0x%08x; size: %#x\n", i, b.addr, size);
+                fprintf(fout, "  block[%u]: addr: 0x%08x; size: %#x\n", i, b.addr, size);
             }
         }
     }
@@ -73,9 +73,9 @@ namespace group
     {
         /* Print header */
         if (csv)
-            printf("index;address;size;pid\n");
+            fprintf(fout, "index;address;size;pid\n");
         else
-            printf("\nMEM module internal state: only occupied blocks:\n");
+            fprintf(fout, "\nMEM module internal state: only occupied blocks:\n");
 
         /* Print nodes */
         for (uint32_t i = 0; i < memBlockCount; i++)
@@ -88,11 +88,12 @@ namespace group
             if (csv)
             {
                 uint32_t size = 1 << b.logSize;
-                printf("%u;%#x;%#x;%u\n", i, b.addr, size, b.pid);
+                fprintf(fout, "%u;%#x;%#x;%u\n", i, b.addr, size, b.pid);
             }
             else
             {
-                printf("  block[%u]: addr: 0x%08x; size: %#x; PID: %u\n", i, b.addr, size, b.pid);
+                fprintf(fout, "  block[%u]: addr: 0x%08x; size: %#x; PID: %u\n", i, b.addr,
+                        size, b.pid);
             }
         }
     }
