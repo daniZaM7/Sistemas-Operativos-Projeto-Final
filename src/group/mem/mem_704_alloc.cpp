@@ -1,5 +1,5 @@
 /*
- *  \author ...
+ *  \author 121357, José Penacho
  */
 
 #include "mem.h"
@@ -75,8 +75,14 @@ namespace group
 
     uint32_t memAlloc(uint32_t pid, uint32_t size)
     {
+        /* Validate parameters */
+        if (pid == 0)
+            throw Exception(EINVAL, __func__);
+        if (size == 0)
+            throw Exception(EINVAL, __func__);
+
         MemNode* block = memGetFree(size);
-        /* Return 0 if no block is big enough to fit the target proccess */
+        /* Return 0 if no block is big enough to fit the target process */
         if (block == NULL)
             return 0;
 

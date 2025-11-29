@@ -1,5 +1,5 @@
 /*
- *  \author ...
+ *  \author 121357, José Penacho
  */
 
 #include "mem.h"
@@ -12,7 +12,11 @@ namespace group
 {
     static MemNode* memRemoveOccupied(uint32_t addr)
     {
-        /* Find previous of node to remove */
+        /* Return early if there are no occupied blocks */
+        if (memOccupiedHead == NULL)
+            return NULL;
+
+        /* Find node to remove */
         MemNode* previous = NULL;
         MemNode* current = memOccupiedHead;
         while (current && current->addr != addr)
@@ -21,18 +25,19 @@ namespace group
             current = current->next;
         }
 
-        /* If node is head */
-        if (previous == NULL)
-        {
+        /* Return NULL no block found for given address */
+        if (current == NULL)
+            return NULL;
+
+        /* Remove node */
+        if (previous == NULL)   /* If node is head */
             memOccupiedHead = current->next;
-        }
         else
-        {
             previous->next = current->next;
-        }
 
+        /* Return node removed from list */
+        current->next = NULL;
         return current;
-
     }
 
     static void memAddFree(MemNode* node)
@@ -65,6 +70,9 @@ namespace group
     void memFree(uint32_t addr)
     {
         MemNode* node = memRemoveOccupied(addr);
+        if (node == NULL)
+            throw Exception(EINVAL, __func__);
+
         memAddFree(node);
     }
 } // end of namespace group

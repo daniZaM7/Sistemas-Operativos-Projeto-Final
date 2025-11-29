@@ -1,10 +1,11 @@
 /*
- *  \author 121357 José Penacho
+ *  \author 121357, José Penacho
  */
 
 #include "mem.h"
 #include "exception.h"
 
+#include <cerrno>
 #include <stdio.h>
 #include <stdint.h>
 
@@ -92,6 +93,11 @@ namespace group
 
     void memPrint(FILE *fout, MemPrintMode mode, bool csv)
     {
+        if (fout == NULL)
+            throw Exception(EINVAL, __func__);
+        if (mode < MemPrintGlobal or mode > MemPrintOccupied)
+            throw Exception(EINVAL, __func__);
+
         memPrintHeader(fout, mode, csv);
 
         for (uint32_t i = 0; i < memBlockCount; i++)

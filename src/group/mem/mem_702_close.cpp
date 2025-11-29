@@ -1,5 +1,5 @@
 /*
- *  \author ...
+ *  \author 121357, José Penacho
  */
 
 #include "mem.h"
