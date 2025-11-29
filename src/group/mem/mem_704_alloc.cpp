@@ -10,28 +10,42 @@
 
 namespace group
 {
-    static void memRemoveFree(MemNode* node)
+    /* Finds a suitable free block for allocation, removes it from the free list
+     * and returns it for posterior allocation */
+    static MemNode* memGetFree(uint32_t size)
     {
-        /* Find previous of node to remove */
+        /* Return NULL if there are no free blocks available */
+        if (memFreeHead == NULL)
+            return NULL;
+
+        /* Travel list to find first fitting block by size */
         MemNode* previous = NULL;
         MemNode* current = memFreeHead;
-        while (current && current != node)
+        while (current)
         {
+            uint32_t blockSize = 1 << current->logSize;
+
+            /* Exit on finding first block with needed size */
+            if (blockSize >= size)
+                break;
+
             previous = current;
             current = current->next;
         }
 
-        /* If node is head */
-        if (previous == NULL)
-        {
-            memFreeHead = current->next;
-        }
-        else
-        {
-            previous->next = current->next;
-        }
+        /* No suitable block found */
+        if (current == NULL)
+            return NULL;
 
-        current->next = NULL;
+        /* Remove from free list */
+        if (previous == NULL)   /* If node is head */
+            memFreeHead = current->next;
+        else
+            previous->next = current->next;
+
+        /* Return block to allocate */
+        current->next = NULL;   /* node is currently "loose", it should not point anywhere */
+        return current;
     }
 
     static void memAddOccupied(MemNode* node)
@@ -61,30 +75,19 @@ namespace group
 
     uint32_t memAlloc(uint32_t pid, uint32_t size)
     {
-        MemNode* block = NULL;
-        uint32_t i = 0;
-        for (i = 0; i < memBlockCount; i++)
-        {
-            block = &memBlocks[i];
-            /* Skip occupied */
-            if (block->pid) continue;
+        MemNode* block = memGetFree(size);
+        /* Return 0 if no block is big enough to fit the target proccess */
+        if (block == NULL)
+            return 0;
 
-            /* Skip too small */
-            uint32_t blockSize = 1 << block->logSize;
-            if (blockSize < size) continue;
-
-            /* Else pick first available block */
-            break;
-        }
-
-        /* Return 0 if there is no suitable block found */
-        if (i == memBlockCount) return 0;
-
+        /* Assign process and add to occupied list */
         block->pid = pid;
-        memRemoveFree(block);
         memAddOccupied(block);
 
-        return i;
+        /* We can get the block index by subtraction the memBlocks array address from 
+         * the allocated block addres. This allows us to search the free list directly
+         * instead of the full array. */
+        return block - memBlocks;
     }
 } // end of namespace group
 
