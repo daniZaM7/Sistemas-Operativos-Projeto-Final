@@ -1,6 +1,8 @@
 /*
- *  \author ...
- */
+ *  \author João Pedro Nunes Vieira
+ *  \nmec 50458
+ *  \data 25-11-2025
+ */ 
 
 #include "rdy.h"
 #include "exception.h"

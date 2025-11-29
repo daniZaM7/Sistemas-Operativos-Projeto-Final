@@ -6,7 +6,7 @@
 
 #include "job.h"
 #include "exception.h"
-#include "dbc.h"
+
 
 
 #include <stdint.h>
@@ -19,8 +19,7 @@ namespace group
 // ================================================================================== //
 
     void jobClose()
-    {
-        require(jobHead != JOB_UNDEF_NODE, "JOB module must be open");
+    {   
         
         // Free all nodes in the queue
         JobNode *current = jobHead;
@@ -28,6 +27,7 @@ namespace group
         {
             JobNode *next = current->next;
             free(current);
+            //delete current;
             current = next;
         }
         
