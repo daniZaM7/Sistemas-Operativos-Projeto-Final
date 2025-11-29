@@ -1,11 +1,11 @@
 /*
- *  \author 121357 José Penacho
+ *  \author 121357, José Penacho
  */
 
 #include "mem.h"
 #include "exception.h"
-#include "dbc.h"
 
+#include <stdlib.h>
 #include <stdio.h>
 #include <stdint.h>
 
@@ -13,19 +13,19 @@ namespace group
 {
     static void memInitVariables(uint32_t minLogSize, uint32_t *sizes, uint32_t cnt)
     {
+        if (sizes == NULL || cnt == 0)
+            throw Exception(EINVAL, __func__);
+
         /* Count total blocks to allocate memBlock array */
         memBlockCount = 0;
         for (uint32_t i = 0; i < cnt; i++)
-        {
             memBlockCount += sizes[i];
-        }
 
         memBlocks = (MemNode*)calloc(memBlockCount, sizeof(MemNode));
         if (memBlocks == NULL)
-        {
-            throw (errno, __func__);
-        }
+            throw Exception(errno, __func__);
 
+        memMinLogSize = minLogSize;
         memFreeHead = NULL;
         memOccupiedHead = NULL;
     }
@@ -56,13 +56,10 @@ namespace group
 
                 // Build free blocks memory list
                 if (previous == NULL)
-                {
                     memFreeHead = node;
-                }
                 else
-                {
                     previous->next = node;
-                }
+
                 previous = node;
 
                 currentAddr += currentSize;
