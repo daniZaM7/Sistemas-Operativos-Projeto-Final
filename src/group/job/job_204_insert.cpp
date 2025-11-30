@@ -15,8 +15,6 @@ namespace group
 {
 
 // ================================================================================== //
-    /* Helper functions prototypes */
-    static JobNode* createJobNode(uint32_t, double, uint32_t, double*);
 
     void jobInsert(uint32_t jid, double submissionTime, uint32_t memSize, double *burstProfile)
     {
