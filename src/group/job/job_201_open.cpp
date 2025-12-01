@@ -20,6 +20,7 @@ namespace group
     {
         /* TODO POINT: Replace next instruction with your code */
         jobHead = NULL;
+
     }
 
 // ================================================================================== //

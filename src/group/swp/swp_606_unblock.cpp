@@ -1,5 +1,5 @@
 /*
- *  \author ...
+ *  Daniel Zamurca 118799
  */
 
 #include "swp.h"
@@ -12,8 +12,20 @@ namespace group
 {
     void swpUnblock(uint16_t pid)
     {
-        /* TODO POINT: Replace next instruction with your code */
-        throw Exception(ENOSYS, __func__);
+        SwpNode *current = swpHead;
+
+        // traverse the list looking for the pid
+        while (current != NULL)
+        {
+            if (current->pid == pid)
+            {
+                // found the process
+                // change state from blocked to ready
+                current->blocked = false; 
+                return;
+            }
+            current = current->next;
+        }
     }
 } // end of namespace group
 
