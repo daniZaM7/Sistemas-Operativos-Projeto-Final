@@ -55,14 +55,14 @@ namespace group
                 // Print nextBurstIndex
                 fprintf(fout, "%u;", curr_job->nextBurstIndex);
                 // Print Profile
-                int i=0;
+                int i = 0;
                 for (; i < JOB_MAX_BURSTS; i++)
                 {
                     if(curr_job->bursts[i] == 0.0)
                     {
                         break;
                     }
-                    if(i>0)
+                    if(i > 0)
                     {
                         fprintf(fout, ",");
                     
@@ -106,19 +106,19 @@ namespace group
                 fprintf(fout, "  Next burst index: %u\n", curr_job->nextBurstIndex);
                 // Print Profile
                 fprintf(fout, "  Burst profile: ");
-                int i=0;
-                for (; i<JOB_MAX_BURSTS; i++)
+                int i = 0;
+                for (; i < JOB_MAX_BURSTS; i++)
                 {
                     if(curr_job->bursts[i] == 0.0)
                     {
                         break;
                     }
-                    if(i>0)
+                    if(i > 0)
                     {
                         fprintf(fout, ", ");
                     }
                     double val = curr_job->bursts[i];
-                    if(val<0)
+                    if(val < 0)
                     {
                         val = -val;
                     }
