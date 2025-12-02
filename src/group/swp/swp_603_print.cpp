@@ -46,7 +46,7 @@ namespace group
                     // Determines the state string based on the 'blocked' boolean
                     const char *stateStr = current->blocked ? "SUSPENDED_BLOCKED" : "SUSPENDED_READY";
 
-                    fprintf(fout, "  PID: %hu;  size: %u/%#x;  sstate: %s\n", 
+                    fprintf(fout, "  PID: %hu;  size: %u/%#x;  state: %s\n", 
                             current->pid, 
                             current->size, current->size, // Print size in decimal and hex
                             stateStr);
