@@ -1,6 +1,5 @@
 /*
  *  \author: 76639 - Filipe Tavares de Sousa (fsousa at ua dot pt) 
-
  *  \date November, 2025
  */
 
@@ -27,7 +26,6 @@ namespace group
         {
             JobNode *next = current->next;
             free(current);
-            //delete current;
             current = next;
         }
         

@@ -1,7 +1,6 @@
 /*
  *  \author: 76639 - Filipe Tavares de Sousa (fsousa at ua dot pt)
-    *
-    * \date November, 2025
+ *  \date November, 2025
  */
 
 #include "job.h"
@@ -18,7 +17,6 @@ namespace group
 
     void jobInsert(uint32_t jid, double submissionTime, uint32_t memSize, double *burstProfile)
     {
-        /* TODO POINT: Replace next instruction with your code */
         JobNode *newNode = (JobNode *)malloc(sizeof(JobNode));
         if (newNode == NULL)
         {
@@ -39,31 +37,29 @@ namespace group
         // Insert in sorted order based on jid
         if (jobHead == NULL || jobHead->jid > jid)
         {
-        // Insert at head
+            // Insert at head
             newNode->next = jobHead;
             jobHead = newNode;
         }
         else
         {
-        // Find insertion point
+            // Find insertion point
             JobNode *curr_node = jobHead;
             while(curr_node->next != NULL && curr_node->next->jid < jid)
             {
                 curr_node = curr_node->next;
             }
-        // Check for duplicate jid
+            // Check for duplicate jid
             if(curr_node->jid == jid || (curr_node->next != NULL && curr_node->next->jid == jid))
             {
                 free(newNode);
                 throw Exception(EINVAL, __func__);
             }
 
-        // Insert newNode
+            // Insert newNode
             newNode->next = curr_node->next;
             curr_node->next = newNode;
         }
-        
-        //throw Exception(ENOSYS, __func__);
     }
 
 // ================================================================================== //

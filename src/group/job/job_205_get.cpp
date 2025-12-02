@@ -1,7 +1,6 @@
 /*
  *  \author: 76639 - Filipe Tavares de Sousa (fsousa at ua dot pt)
-    *
-*   \date November, 2025
+ *  \date November, 2025
  */
 
 #include "job.h"
@@ -15,8 +14,6 @@ namespace group
 {
     void jobGet(uint32_t jid, JobField field, void *value)
     {
-        /* replace with your code */
-        
         // Find the Job
         JobNode *curr_job = jobHead;
         while(curr_job != NULL && curr_job->jid != jid)
@@ -74,8 +71,6 @@ namespace group
             default:
                 throw Exception(EINVAL, __func__);
         }
-        
-        //throw Exception(ENOSYS, __func__);
     }
 
 } // end of namespace somm25nm

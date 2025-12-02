@@ -1,7 +1,6 @@
 /*
- *  \author: 76639 - Filipe Tavares de Sousa (fsousa at ua dot pt)
- *  
- *  \date November, 2025
+ *  \author: 76639 - Filipe Tavares de Sousa (fsousa at ua dot pt)  
+ *  \date November, 2025 -- December, 2025
  */
 
 #include "job.h"
@@ -12,17 +11,26 @@
 
 namespace group
 {
-
+    static void jobPrintCSV(FILE *fout);
+    static void jobPrintHuman(FILE *fout);
 // ================================================================================== //
 
     void jobPrint(FILE *fout, bool csv)
     {
-        /* TODO POINT: Replace next instruction with your code */
-        
-        // Comma Separated Values format, but with semicolons as separators
         if(csv)
         {
-            // Print Header
+            jobPrintCSV(fout);
+        }
+        else
+        {
+            jobPrintHuman(fout);
+        }
+    }
+    
+    // Print CSV Formatted
+    static void jobPrintCSV(FILE *fout)
+    {
+        // Print Header
             fprintf(fout, "jid;submissionTime;finishTime;memSize;nextBurstIndex;profile\n");
             JobNode * curr_job = jobHead;
             // Print each job
@@ -63,67 +71,63 @@ namespace group
                 }
                 fprintf(fout, "\n");
             }
-        }
-        else
-        {
-            // Print Human Formatted
-            
-            // Print Header
-            fprintf(fout, "\nJOB module internal state:\n");
-            // Check if empty
-            if(jobHead == NULL)
-            {
-                fprintf(fout, "  (empty)\n");
-            }
-            else 
-            {
-                JobNode * curr_job = jobHead;
-                for (; curr_job != NULL; curr_job = curr_job->next)
-                {
-            // Print JID
-                    fprintf(fout, "JOB: 0x%08x\n", curr_job->jid);
-            // Print Submission Time
-                    fprintf(fout,"  Submission time: %.1f\n", curr_job->submissionTime);
-            // Print Finish Time
-                    if (curr_job->finishTime == JOB_UNDEF_TIME){
-                        fprintf(fout, "  Finish time: UNDEF\n");
-                    }
-                    else
-                    {
-                        fprintf(fout, "  Finish time: %.1f\n", curr_job->finishTime);
-                    }
-            // Print memSize
-                    fprintf(fout, "  Memory size: %u/0x%05x\n", curr_job->memSize, curr_job->memSize);
-            // Print nextBurstIndex
-                    fprintf(fout, "  Next burst index: %u\n", curr_job->nextBurstIndex);
-            // Print Profile
-                    fprintf(fout, "  Burst profile: ");
-                    int i=0;
-                    for (; i<JOB_MAX_BURSTS; i++)
-                    {
-                        if(curr_job->bursts[i] == 0.0)
-                        {
-                            break;
-                        }
-                        if(i>0)
-                        {
-                            fprintf(fout, ", ");
-                        }
-                        double val = curr_job->bursts[i];
-                        if(val<0)
-                        {
-                            val = -val;
-                        }
-                        fprintf(fout, "%.1f", val);
-                    }
-                    fprintf(fout, "\n");
-                }
-            }
-            
-        }
-        //throw Exception(ENOSYS, __func__);
     }
 
+    // Print Human Formatted
+    static void jobPrintHuman(FILE *fout)
+    {   
+        // Print Header
+        fprintf(fout, "\nJOB module internal state:\n");
+        // Check if empty
+        if(jobHead == NULL)
+        {
+            fprintf(fout, "  (empty)\n");
+        }
+        else 
+        {
+            JobNode * curr_job = jobHead;
+            for (; curr_job != NULL; curr_job = curr_job->next)
+            {
+                // Print JID
+                fprintf(fout, "JOB: 0x%08x\n", curr_job->jid);
+                // Print Submission Time
+                fprintf(fout,"  Submission time: %.1f\n", curr_job->submissionTime);
+                // Print Finish Time
+                if (curr_job->finishTime == JOB_UNDEF_TIME){
+                    fprintf(fout, "  Finish time: UNDEF\n");
+                }
+                else
+                {
+                    fprintf(fout, "  Finish time: %.1f\n", curr_job->finishTime);
+                }
+                // Print memSize
+                fprintf(fout, "  Memory size: %u/0x%05x\n", curr_job->memSize, curr_job->memSize);
+                // Print nextBurstIndex
+                fprintf(fout, "  Next burst index: %u\n", curr_job->nextBurstIndex);
+                // Print Profile
+                fprintf(fout, "  Burst profile: ");
+                int i=0;
+                for (; i<JOB_MAX_BURSTS; i++)
+                {
+                    if(curr_job->bursts[i] == 0.0)
+                    {
+                        break;
+                    }
+                    if(i>0)
+                    {
+                        fprintf(fout, ", ");
+                    }
+                    double val = curr_job->bursts[i];
+                    if(val<0)
+                    {
+                        val = -val;
+                    }
+                    fprintf(fout, "%.1f", val);
+                }
+                fprintf(fout, "\n");
+            }
+        }        
+    }
 // ================================================================================== //
 
 } // end of namespace group

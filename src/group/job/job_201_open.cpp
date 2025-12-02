@@ -1,6 +1,5 @@
 /*
  *  \author: 76639 - Filipe Tavares de Sousa (fsousa at ua dot pt)
- *  
  *  \date November, 2025
  */
 
@@ -18,7 +17,6 @@ namespace group
 
     void jobOpen()
     {
-        /* TODO POINT: Replace next instruction with your code */
         jobHead = NULL;
     }
 
