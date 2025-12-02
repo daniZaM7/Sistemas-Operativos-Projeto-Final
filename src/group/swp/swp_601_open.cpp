@@ -1,5 +1,5 @@
 /*
- *  \author ...
+ *  Daniel Zamurca 118799
  */
 
 #include "swp.h"
@@ -12,8 +12,12 @@ namespace group
 {
     void swpOpen(SwpSwappingPolicy policy)
     {
-        /* TODO POINT: Replace next instruction with your code */
-        throw Exception(ENOSYS, __func__);
+        // initialize the list as null
+        swpHead = NULL;
+        swpTail = NULL;
+
+        // save the policy
+        swpPolicy = policy;
     }
 } // end of namespace group
 
