@@ -15,6 +15,9 @@ namespace group
     {
         // allocate memory with malloc
         SwpNode *newNode = (SwpNode*) malloc(sizeof(SwpNode));
+        if (newNode == NULL) {
+            throw Exception (errno, __func__);
+        }
 
         newNode->pid = pid;
         newNode->size = size;
@@ -26,7 +29,6 @@ namespace group
         {
             // if the list was empty
             swpHead = newNode;
-            swpTail = newNode;
         }
         else
         {
@@ -34,8 +36,8 @@ namespace group
             swpTail->next = newNode;
             
             // the new one becomes the last
-            swpTail = newNode;
         }
+        swpTail = newNode;
     }
 } // end of namespace group
 

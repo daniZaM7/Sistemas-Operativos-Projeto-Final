@@ -24,7 +24,7 @@ namespace group
                 fprintf(fout, "%hu;%u;%s\n", 
                         current->pid, 
                         current->size, 
-                        current->blocked ? "true" : "false");
+                        current->blocked ? "yes" : "no");
                 
                 current = current->next;
             }
@@ -32,7 +32,7 @@ namespace group
         else
         {
             // NORMAL MODE
-            fprintf(fout, "SWP queue internal state:\n");
+            fprintf(fout, "\nSWP module internal state:\n");
 
             if (current == NULL)
             {
@@ -46,7 +46,7 @@ namespace group
                     // Determines the state string based on the 'blocked' boolean
                     const char *stateStr = current->blocked ? "SUSPENDED_BLOCKED" : "SUSPENDED_READY";
 
-                    fprintf(fout, "  PID: %hu;   size: %u/%#x;   state: %s\n", 
+                    fprintf(fout, "  PID: %hu;  size: %u/%#x;  sstate: %s\n", 
                             current->pid, 
                             current->size, current->size, // Print size in decimal and hex
                             stateStr);
