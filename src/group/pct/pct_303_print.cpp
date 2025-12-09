@@ -31,7 +31,7 @@ namespace group
         require(fout != NULL, "fout must be a valid file stream");
         require(pctTable != PCT_UNDEF_TABLE, "PCT module must be open");
 
-        // print header
+        // modo csv 
         if (csv)
         {
             fprintf(fout, "pid;jid;memAddr;state\n");
@@ -61,10 +61,10 @@ namespace group
         // modo normal
         else
         {
-            // print header
+            // header
             fprintf(fout, "\nPCT module internal state:\n");
             
-            // check if empty
+            // verifica se a tabela está vazia 
             bool isEmpty = true;
             for (uint16_t i = 0; i < pctPidCount; i++)
             {

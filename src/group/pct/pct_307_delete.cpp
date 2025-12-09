@@ -24,7 +24,7 @@ namespace group
             throw Exception(EINVAL, __func__);
         }
 
-        // Free the PctNode
+        // liberta a memória associada ao processo
         free(pctTable[index]);
         pctTable[index] = NULL;
     }
