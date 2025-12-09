@@ -191,7 +191,7 @@ void pctDelete(uint16_t pid)
     else
     {
         soProbe(307, "%s(%hu)\n", __func__, pid);
-        binary::pctDelete(pid);
+        group::pctDelete(pid);
     }
 }
 
