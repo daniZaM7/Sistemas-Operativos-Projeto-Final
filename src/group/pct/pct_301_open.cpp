@@ -36,4 +36,3 @@ namespace group
         pctLastPid = base - 1;
     }
 } // end of namespace group
-

@@ -61,21 +61,42 @@ namespace group
         // modo normal
         else
         {
-            // printa todos os processos na ordem crescente de PID
+            // print header
+            fprintf(fout, "\nPCT module internal state:\n");
+            
+            // check if empty
+            bool isEmpty = true;
             for (uint16_t i = 0; i < pctPidCount; i++)
             {
                 if (pctTable[i] != NULL)
                 {
-                    uint16_t pid = pctPidBase + i;
-                    fprintf(fout, "PID: %u\n", pid);
-                    fprintf(fout, "  Job ID: %08x\n", pctTable[i]->jid);
-                    
-                    if (pctTable[i]->memAddr == PCT_UNDEF_ADDRESS)
-                        fprintf(fout, "  Memory address: UNDEF\n");
-                    else
-                        fprintf(fout, "  Memory address: 0x%x\n", pctTable[i]->memAddr);
-                    
-                    fprintf(fout, "  State: %s\n", stateToString(pctTable[i]->state));
+                    isEmpty = false;
+                    break;
+                }
+            }
+            
+            if (isEmpty)
+            {
+                fprintf(fout, "  (empty)\n");
+            }
+            else
+            {
+                // printa todos os processos na ordem crescente de PID
+                for (uint16_t i = 0; i < pctPidCount; i++)
+                {
+                    if (pctTable[i] != NULL)
+                    {
+                        uint16_t pid = pctPidBase + i;
+                        fprintf(fout, "PID: %u\n", pid);
+                        fprintf(fout, "  Job ID: 0x%08x\n", pctTable[i]->jid);
+                        
+                        if (pctTable[i]->memAddr == PCT_UNDEF_ADDRESS)
+                            fprintf(fout, "  Memory address: UNDEF\n");
+                        else
+                            fprintf(fout, "  Memory address: 0x%x\n", pctTable[i]->memAddr);
+                        
+                        fprintf(fout, "  State: %s\n", stateToString(pctTable[i]->state));
+                    }
                 }
             }
         }
