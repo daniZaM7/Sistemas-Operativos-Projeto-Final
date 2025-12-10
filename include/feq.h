@@ -34,6 +34,7 @@
 // ================================================================================== //
 
 /**
+ * \anchor FeqEventType
  * \brief Possible types of future events
  * \details
  */
@@ -57,8 +58,8 @@ enum FeqEventType {
  * \brief Node definition for the queue of future events
  * \details
  *   A <b>future event</b> is composed of:
- *   - the type of the event, being one of SUBMISSION, RUNOUT or IOCOMPLETION
- *   - the identification of the job (in case of SUBMISSION) or process (other cases) producing the event
+ *   - the type of the event (\ref FeqEventType)
+ *   - the identification of the job/process/processor producing the event
  *   - the time at which the event will occur
  *
  */
@@ -66,7 +67,7 @@ struct FeqNode
 {
     double time;     ///< The time at which the event will occur
     FeqEventType type;   ///< The type of event
-    uint32_t xid;    ///< Identification of the process/job/processor related to the event
+    uint32_t xid;    ///< Identification of the job/process/processor producing the event
     FeqNode *next;   ///< Pointer to next node
 };
 
@@ -123,8 +124,10 @@ void feqPrint(FILE *fout, bool csv = false);
  * \brief Add a new tuple to the FEQ queue
  * \details
  *  A new entry should be created and added to the future event queue, such that:
- *  - the list's elements are kept sorted in ascending order of event time;
- *  - for elements with the same time stamp, RUNOUT events should appear before SUBMISSION and IOCOMPLETION events;
+ *  - the queue tuples should be sorted in ascending order of event time;
+ *  - for tuples with the same time stamp, DISPATCH events should appear first
+ *  - otherwise, WAIT_EVENT, EXIT, TIMEOUT and PREEMPT events
+ *    should appear before other types of events;
  *  - otherwise, order of insertion should be preserved.
  *
  *  The following must be considered:
@@ -144,9 +147,8 @@ void feqInsert(double time, FeqEventType type, uint32_t xid);
  * \details
  *  The following must be considered:
  *  - The node <b>must be removed</b> from the queue.
- *  - If blocking mode is not set, the \c EINVAL exception should be thrown, if no event exists.
- *  - Blocking mode ...
- *  - All exceptions must be of the type defined in this project (Exception).
+ *  - In the normal work to be delivered, blocking mode will not be used
+ *  - In non blocking mode, the function returns \c false if the queue is empty and \c true otherwise
  *
  * \param time Pointer to the recipient where the time of occurrence of the event is to be stored
  * \param type Pointer to the recipient where the type of the event is to be stored
