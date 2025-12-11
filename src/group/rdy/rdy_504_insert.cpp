@@ -9,13 +9,25 @@
 
 #include <stdio.h>
 #include <stdint.h>
+#include <cstdlib>
 
 namespace group
 {
     void rdyInsert(uint16_t pid, double curTime, double runTime)
     {
-        /* TODO POINT: Replace next instruction with your code */
-        throw Exception(ENOSYS, __func__);
+        RdyNode *insetNode = (RdyNode *)malloc(sizeof(RdyNode));
+        if (insetNode == NULL)
+        {
+            throw Exception(errno, __func__);
+        }
+
+        // Initialize insetNode fields
+        insetNode->pid = pid;
+        insetNode->queueTime = curTime;
+        insetNode->runTime = runTime;
+
+
+        
     }
 } // end of namespace group
 

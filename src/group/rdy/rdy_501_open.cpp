@@ -15,7 +15,8 @@ namespace group
 {
     void rdyOpen(RdySchedulingPolicy policy)
     {
-        /* TODO POINT: Replace next instruction with your code */
+
+        
 
         // Verificar se a QUEUE do modulo READY está fechado 
         // require(rdyHead == RDY_UNDEF_NODE, "ERROR: rdy_open -> rdyHead : Module must be closed before it can be opened!");
