@@ -16,13 +16,16 @@ namespace group
     void rdyOpen(RdySchedulingPolicy policy)
     {
 
+        /*
+        // Unecessary!!! Remove after testing stage is complete. Maintain just in case
+            REASON: Already defined in the Teachers rdy.cpp file using "require"
         
-
         // Verificar se a QUEUE do modulo READY está fechado 
         // require(rdyHead == RDY_UNDEF_NODE, "ERROR: rdy_open -> rdyHead : Module must be closed before it can be opened!");
 
         // Verificar se existe um POLICY establecida
         // require(rdyPolicy == RDY_UNDEF_POLICY, "ERROR rdyOpen -> rdyPolicy : Policy must be set/exist before opening");
+        */
 
         // Caso a policy não seja as pretendidas manda Exception 
         if(policy != SPN && policy != HRRN && policy != SRT){
