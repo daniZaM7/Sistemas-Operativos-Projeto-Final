@@ -56,13 +56,13 @@ namespace group {
             RdyNode * currProcess = rdyHead;
             for (; currProcess != NULL; currProcess = currProcess->next) {
                 // Print PID:
-                fprintf(fout, "PID: %d;", currProcess->pid);
+                fprintf(fout, "  PID: %d;", currProcess->pid);
                 
                 // Print Queue Time:
-                fprintf(fout, "queue time: %.1f;", currProcess->queueTime);
+                fprintf(fout, "   queue time: %.1f;", currProcess->queueTime);
                 
                 // Print Burst Time:
-                fprintf(fout, "burst time: %.1f;", currProcess->runTime);
+                fprintf(fout, "   burst time: %.1f", currProcess->runTime);
                 
                 // New Line:
                 fprintf(fout, "\n");
