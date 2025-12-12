@@ -106,14 +106,14 @@ extern uint16_t simIdleTail; ///< Last idle processor to be used
 // ================================================================================== //
 
 /**
- * \brief Open this module and, if asked for, open next the satellite modules
+ * \brief Open this module and the satellite modules
  * \details
  *  The module's internal data structure, defined in file \c frontend/sim.cpp,
- *  should be initialized properly.
- *  Additionally, if not a null pointer, \c param points to a structure that should be used
- *  to open the satellite modules.
+ *  should be initialized properly, based on field \c processorCount of the
+ *  parameters given.
+ *  Additionally, the satellite modules should be opened taken into considerations the other fields.
  *
- * \param [in] param Pointer to the structure containing data to open the satellite modules
+ * \param [in] param Pointer to the structure containing data to initialize this module and open the satellite modules
  */
 void simOpen(SimParameters *param);
 

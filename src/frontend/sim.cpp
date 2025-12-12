@@ -72,6 +72,7 @@ void simOpen(SimParameters *param)
 {
     require(simTime == SIM_UNDEF_TIME, "Module must be closed");
     require(simIdleHead == SIM_UNDEF_INDEX and simIdleTail == SIM_UNDEF_INDEX, "Module must be closed");
+    require(param != nullptr, "Argument 'param' can not be a null pointer");
 
     if (soBinSelected(101))
     {
