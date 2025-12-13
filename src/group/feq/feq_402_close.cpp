@@ -1,5 +1,5 @@
 /*
- *  \author ...
+ *  \author Rui Albuquerque, nº 110509
  */
 
 #include "feq.h"
@@ -8,6 +8,7 @@
 
 #include <stdio.h>
 #include <stdint.h>
+#include <cstdlib>
 
 namespace group 
 {
@@ -16,8 +17,18 @@ namespace group
 
     void feqClose()
     {
-        /* TODO POINT: Replace next instruction with your code */
-        throw Exception(ENOSYS, __func__);
+        /* Free all nodes */
+        FeqNode* previous = NULL;
+        FeqNode* current = feqHead;
+        while (current != NULL)
+        {
+            previous = current;
+            current = current->next;
+            free(previous);
+        }
+
+        /* Set queue status to closed */
+        feqHead = FEQ_UNDEF_NODE;
     }
 
 // ================================================================================== //

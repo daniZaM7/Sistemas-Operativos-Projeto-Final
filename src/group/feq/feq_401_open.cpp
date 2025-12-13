@@ -1,5 +1,5 @@
 /*
- *  \author ...
+ *  \author Rui Albuquerque, nº 110509
  */
 
 #include "feq.h"
@@ -15,11 +15,9 @@ namespace group
 
     void feqOpen()
     {
-        /* TODO POINT: Replace next instruction with your code */
-        throw Exception(ENOSYS, __func__);
+         feqHead = NULL;
     }
 
 // ================================================================================== //
 
-} // end of namespace group
-
+} 
