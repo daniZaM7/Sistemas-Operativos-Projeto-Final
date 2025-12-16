@@ -4,69 +4,6 @@
  *  \data 25-11-2025
  */ 
 
-#include "rdy.h"
-#include "exception.h"
-
-#include <stdio.h>
-#include <stdint.h>
-#include <stdlib.h>
-
-namespace group
-{
-    uint16_t rdyRetrieve(double curTime)
-    {
-        // If the list is empty, 0 must be returned;
-        if (rdyIsEmpty()) {
-            return 0;
-        }
-
-        // By default, take the head
-        RdyNode *bestPrev = NULL;      // node before the chosen node 
-        RdyNode *bestNode = rdyHead;   // chosen node
-
-        if (rdyPolicy == HRRN) {
-            // Scan list to find highest response ratio
-            RdyNode *prev = NULL;
-            RdyNode *curr = rdyHead;
-
-            double bestRatio = -1.0;
-
-            while (curr != NULL) {
-                double wait = curTime - curr->queueTime;
-                // CORREÇÃO: não forçar wait a 0, deixar negativo se ainda não chegou
-                // O ratio será negativo mas isso é correto para processos que ainda não chegaram
-                
-                double ratio = (wait + curr->runTime) / curr->runTime;
-
-                if (ratio > bestRatio) {
-                    bestRatio = ratio;
-                    bestPrev  = prev;
-                    bestNode  = curr;
-                }
-
-                prev = curr;
-                curr = curr->next;
-            }
-        }
-        // else, its SPN or SRT. In this case: 
-        // bestNode = head 
-        // bestPrev = NULL
-
-        // Retrieve bestNode from list
-        if (bestPrev == NULL) { 
-            rdyHead = bestNode->next; // best node is at head
-        } else {
-            bestPrev->next = bestNode->next; 
-        }
-
-        uint16_t pid = bestNode->pid;
-        free(bestNode);
-
-        return pid;
-    }
-
-} // namespace group
-
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -139,6 +76,7 @@ void banner(const char *msg)
 {
     fprintf(stdout, "\n\e[33;1m%s\e[0m\n\n", msg);
 }
+
 void header(const char *msg)
 {
     fprintf(stdout, "\e[33;1m%s\e[0m\n", msg);
@@ -336,7 +274,7 @@ int main(int argc, char *argv[])
         header("Printing internal state in normal mode");
         rdyPrint(stdout);
 
-        /* test rdyInsert */
+        /* test rdyRetrieve */
         banner(
             "=========================================\n" \
             "============ Test rdyRetrieve ===========\n" \
@@ -356,6 +294,7 @@ int main(int argc, char *argv[])
         header("Printing internal state in normal mode");
         rdyPrint(stdout);
 
+        /* test rdyClose */
         banner(
             "=========================================\n" \
             "============ Test rdyClose ==============\n" \
@@ -364,7 +303,6 @@ int main(int argc, char *argv[])
 
         rdyClose();
         printf("rdyHead: %p\n", rdyHead);
-
     }
 
     header("Bye!");
