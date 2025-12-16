@@ -2,7 +2,7 @@
  *  \author João Pedro Nunes Vieira
  *  \nmec 50458
  *  \data 25-11-2025
- */ 
+ */
 
 #include <inttypes.h>
 #include <stdio.h>
@@ -86,7 +86,7 @@ void header(const char *msg)
 /* The main function */
 int main(int argc, char *argv[])
 {
-    const char *progName = basename(argv[0]); 
+    const char *progName = basename(argv[0]);
 
     /* by default, send probing to stdout */
     FILE *fout = stdout;
@@ -128,7 +128,7 @@ int main(int argc, char *argv[])
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
-                if ( (sscanf(optarg, "%d%*[,-]%d %n", &lower, &upper, &cnt) != 2) 
+                if ( (sscanf(optarg, "%d%*[,-]%d %n", &lower, &upper, &cnt) != 2)
                         or (cnt != strlen(optarg)) )
                 {
                     fprintf(stderr, "%s: Bad argument to '-p' option.\n", progName);
@@ -142,7 +142,7 @@ int main(int argc, char *argv[])
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
-                if ( (sscanf(optarg, "%d%*[,-]%d %n", &lower, &upper, &cnt) != 2) 
+                if ( (sscanf(optarg, "%d%*[,-]%d %n", &lower, &upper, &cnt) != 2)
                         or (cnt != strlen(optarg)) )
                 {
                     fprintf(stderr, "%s: Bad argument to '-A' option.\n", basename(argv[0]));
@@ -156,7 +156,7 @@ int main(int argc, char *argv[])
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
-                if ( (sscanf(optarg, "%d-%d %n", &lower, &upper, &cnt) != 2) 
+                if ( (sscanf(optarg, "%d-%d %n", &lower, &upper, &cnt) != 2)
                         or (cnt != strlen(optarg)) )
                 {
                     fprintf(stderr, "%s: Bad argument to '-R' option.\n", basename(argv[0]));
@@ -185,7 +185,7 @@ int main(int argc, char *argv[])
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
-                if ( (sscanf(optarg, "%d%*[,-]%d %n", &lower, &upper, &cnt) != 2) 
+                if ( (sscanf(optarg, "%d%*[,-]%d %n", &lower, &upper, &cnt) != 2)
                         or (cnt != strlen(optarg)) )
                 {
                     fprintf(stderr, "%s: Bad argument to '-A' option.\n", basename(argv[0]));
@@ -199,7 +199,7 @@ int main(int argc, char *argv[])
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
-                if ( (sscanf(optarg, "%d-%d %n", &lower, &upper, &cnt) != 2) 
+                if ( (sscanf(optarg, "%d-%d %n", &lower, &upper, &cnt) != 2)
                         or (cnt != strlen(optarg)) )
                 {
                     fprintf(stderr, "%s: Bad argument to '-R' option.\n", basename(argv[0]));
