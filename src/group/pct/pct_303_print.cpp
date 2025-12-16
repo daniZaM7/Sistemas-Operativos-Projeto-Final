@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <stdint.h>
 
-namespace group 
+namespace group
 {
     static const char* stateToString(PctProcessState state)
     {
@@ -31,18 +31,18 @@ namespace group
         require(fout != NULL, "fout must be a valid file stream");
         require(pctTable != PCT_UNDEF_TABLE, "PCT module must be open");
 
-        // modo csv 
+        // modo csv
         if (csv)
         {
             fprintf(fout, "pid;jid;memAddr;state\n");
-            
+
             for (uint16_t i = 0; i < pctPidCount; i++)
             {
                 if (pctTable[i] != NULL)
                 {
                     uint16_t pid = pctPidBase + i;
                     const char *memAddrStr = (pctTable[i]->memAddr == PCT_UNDEF_ADDRESS) ? "UNDEF" : NULL;
-                    
+
                     if (memAddrStr)
                         fprintf(fout, "%05u;%08x;%s;%s\n",
                                 pid,
@@ -63,8 +63,8 @@ namespace group
         {
             // header
             fprintf(fout, "\nPCT module internal state:\n");
-            
-            // verifica se a tabela está vazia 
+
+            // verifica se a tabela está vazia
             bool isEmpty = true;
             for (uint16_t i = 0; i < pctPidCount; i++)
             {
@@ -74,7 +74,7 @@ namespace group
                     break;
                 }
             }
-            
+
             if (isEmpty)
             {
                 fprintf(fout, "  (empty)\n");
@@ -89,12 +89,12 @@ namespace group
                         uint16_t pid = pctPidBase + i;
                         fprintf(fout, "PID: %u\n", pid);
                         fprintf(fout, "  Job ID: 0x%08x\n", pctTable[i]->jid);
-                        
+
                         if (pctTable[i]->memAddr == PCT_UNDEF_ADDRESS)
                             fprintf(fout, "  Memory address: UNDEF\n");
                         else
                             fprintf(fout, "  Memory address: 0x%x\n", pctTable[i]->memAddr);
-                        
+
                         fprintf(fout, "  State: %s\n", stateToString(pctTable[i]->state));
                     }
                 }
