@@ -90,10 +90,7 @@ namespace group
         block->pid = pid;
         memAddOccupied(block);
 
-        /* We can get the block index by subtraction the memBlocks array address from 
-         * the allocated block addres. This allows us to search the free list directly
-         * instead of the full array. */
-        return block - memBlocks;
+        return block->addr;
     }
 } // end of namespace group
 

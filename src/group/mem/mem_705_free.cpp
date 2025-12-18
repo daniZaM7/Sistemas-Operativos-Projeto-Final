@@ -43,6 +43,7 @@ namespace group
     static void memAddFree(MemNode* node)
     {
         node->pid = 0;
+        node->next = NULL;
 
         MemNode* previous = NULL;
         MemNode* current = memFreeHead;
