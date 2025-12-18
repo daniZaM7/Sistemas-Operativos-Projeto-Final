@@ -33,8 +33,9 @@ namespace group
             // get the duration of the next burst (CPU burst) from the Job
             double burstDuration;
             jobGet(jid, JobNextBurstDuration, &burstDuration);
-
-            // insert the process into the ready queue (RDY)
+            // If negative burst is last, either way rdyInsert cannot receive a negative value
+            // so take the absolute
+            burstDuration = (burstDuration < 0) ? -burstDuration : burstDuration;
             rdyInsert(pid, simTime, burstDuration);
 
             // if there are idle processors, we must schedule a dispatch to run this process immediately
