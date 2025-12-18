@@ -19,7 +19,7 @@ namespace group
         require(value != NULL, "value pointer must be valid");
 
         uint16_t index = pid - pctPidBase;
-        
+
         if (pctTable[index] == NULL)
         {
             throw Exception(EINVAL, __func__);
@@ -33,15 +33,15 @@ namespace group
             case PctJid:
                 *((uint32_t*)value) = node->jid;
                 break;
-                
+
             case PctMemAddr:
                 *((uint32_t*)value) = node->memAddr;
                 break;
-                
+
             case PctState:
                 *((PctProcessState*)value) = node->state;
                 break;
-                
+
             default:
                 throw Exception(EINVAL, __func__);
         }

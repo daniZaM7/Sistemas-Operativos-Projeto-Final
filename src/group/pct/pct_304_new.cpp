@@ -21,13 +21,13 @@ namespace group
         // procura um PID livre, começaado em lastPid + 1, de forma circular
         uint16_t attempts = 0;
         uint16_t pid;
-        
+
         while (attempts < pctPidCount)
         {
             // calcula o próximo PID de forma circular
             pid = pctPidBase + ((pctLastPid - pctPidBase + 1 + attempts) % pctPidCount);
             uint16_t index = pid - pctPidBase;
-            
+
             // Verifica se este slot está livre
             if (pctTable[index] == NULL)
             {
@@ -37,19 +37,19 @@ namespace group
                 {
                     throw Exception(errno, __func__);
                 }
-                
+
                 newNode->jid = jid;
                 newNode->memAddr = PCT_UNDEF_ADDRESS;
                 newNode->state = NEW;
                 pctTable[index] = newNode;
                 pctLastPid = pid;
-                
+
                 return pid;
             }
-            
+
             attempts++;
         }
-        
+
         throw Exception(EAGAIN, __func__);
     }
 } // end of namespace group

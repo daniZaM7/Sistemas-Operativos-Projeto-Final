@@ -21,11 +21,10 @@ namespace group
             jobSet(jid, JobFinishTime, &simTime);
             return;
         }
-        
         // altera estado NEW
         PctProcessState state = NEW;
         pctSet(pid, PctState, &state);
-        
+
         // agenda evento ADMIT para tempo atual
         feqInsert(simTime, ADMIT, pid);
     }

@@ -2,7 +2,7 @@
  *  \author João Pedro Nunes Vieira
  *  \nmec 50458
  *  \data 25-11-2025
- */ 
+ */
 
 #include "rdy.h"
 #include "exception.h"
@@ -15,21 +15,30 @@ namespace group
 {
     void rdyInsert(uint16_t pid, double curTime, double runTime)
     {
-        // BASIC INSERT ARGUMENTS CHECK (its just in case...)
-        if (pid == 0 || runTime < 0.0) {
+        // BASIC ARGUMENTS CHECK
+        if (pid == 0) {
             throw Exception(EINVAL, __func__);
         }
 
+        static const double RDY_SMALLEST = 1e-9;
 
-        // CHECK: Verifying if Ready is Open 
+        // runTime must NEVER be negative.
+        // (HRRN uses division by runTime in rdyRetrieve).
+        if (runTime < 0.0) {
+            throw Exception(EINVAL, __func__);
+        }
+        if (runTime == 0.0) {
+            runTime = RDY_SMALLEST;
+        }
+
+        // CHECK: Verifying RDY module is open
         if (rdyHead == RDY_UNDEF_NODE || rdyPolicy == RDY_UNDEF_POLICY) {
             throw Exception(EPERM, __func__);
         }
 
-        // Allocatin the new node to insert
-        RdyNode *insertNode = (RdyNode *)malloc(sizeof(RdyNode));
-        if (insertNode == NULL)
-        {
+        // Allocate the new node
+        RdyNode *insertNode = (RdyNode *)malloc(sizeof *insertNode);
+        if (insertNode == NULL) {
             throw Exception(errno, __func__);
         }
 
@@ -40,9 +49,9 @@ namespace group
         insertNode->runTime = runTime;
         insertNode->next = NULL; // Initializing next as NULL, just in case it ends up at the tail...somehow
 
-        
+
         // NOTA: Insert is done in an ascending order of the runTime
-        
+
         // If redyHead is missing (aka, empty) the insertNode goes to the head (first case to test)
         if (rdyHead == NULL) {
             rdyHead = insertNode;
@@ -52,7 +61,7 @@ namespace group
             insertNode->next = rdyHead;
             rdyHead = insertNode;
             return;
-        } else { 
+        } else {
             // DO NOTHING (intentionally left BLANK)
         }
 
