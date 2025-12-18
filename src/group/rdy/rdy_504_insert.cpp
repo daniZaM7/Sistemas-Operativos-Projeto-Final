@@ -15,21 +15,30 @@ namespace group
 {
     void rdyInsert(uint16_t pid, double curTime, double runTime)
     {
-        // BASIC INSERT ARGUMENTS CHECK (its just in case...)
-        if (pid == 0 || runTime < 0.0) {
+        // BASIC ARGUMENTS CHECK
+        if (pid == 0) {
             throw Exception(EINVAL, __func__);
         }
 
+        static const double RDY_SMALLEST = 1e-9;
 
-        // CHECK: Verifying if Ready is Open
+        // runTime must NEVER be negative.
+        // (HRRN uses division by runTime in rdyRetrieve).
+        if (runTime < 0.0) {
+            throw Exception(EINVAL, __func__);
+        }
+        if (runTime == 0.0) {
+            runTime = RDY_SMALLEST;
+        }
+
+        // CHECK: Verifying RDY module is open
         if (rdyHead == RDY_UNDEF_NODE || rdyPolicy == RDY_UNDEF_POLICY) {
             throw Exception(EPERM, __func__);
         }
 
-        // Allocatin the new node to insert
-        RdyNode *insertNode = (RdyNode *)malloc(sizeof(RdyNode));
-        if (insertNode == NULL)
-        {
+        // Allocate the new node
+        RdyNode *insertNode = (RdyNode *)malloc(sizeof *insertNode);
+        if (insertNode == NULL) {
             throw Exception(errno, __func__);
         }
 

@@ -38,7 +38,14 @@ namespace group
                 if (wait < 0.0) {
                     wait = 0.0; } // Just in case something goes wrong...
 
-                double ratio = (wait + curr->runTime) / curr->runTime;
+
+                double run = curr->runTime;
+                // If run is zero or less runTime (avoid deviding by zero)
+                if (run <= 0.0) {
+                    run = 1e-9; // Give run an extremly small positive value (runtime)
+                }
+
+                double ratio = (wait + run) / run;
 
                 if (ratio > bestRatio) {
                     bestRatio = ratio;
@@ -54,11 +61,22 @@ namespace group
 
             RdyNode *prev = NULL;
             RdyNode *curr = rdyHead;
+
             double shortestTime = bestNode->runTime;
 
+            // If shortestTime of the head is negative or zero
+            if (shortestTime <= 0.0){
+                shortestTime = 1e-9;
+            }
+
             while (curr != NULL) {
-                if(curr->runTime < shortestTime){
-                    shortestTime = curr->runTime;
+                double run = curr->runTime;
+                if (run <= 0.0){
+                    run = 1e-9;
+                }
+
+                if (run < shortestTime) {
+                    shortestTime = run;
                     bestPrev = prev;
                     bestNode = curr;
                 }
