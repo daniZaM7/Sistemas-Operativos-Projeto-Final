@@ -18,9 +18,15 @@
 
 #include "somm25nm.h"
 
-
-/* ******************************************** */
-/* print help message */
+// ################################################################
+// Simple RDY module for testing:
+//  -> Checks the ready queue (RDY).
+//  -> Opens the module, inserts a few processes, retrieves them,
+// prints the queue state and closes the module.
+// ################################################################
+//
+// ################################################################
+// PRINT HELP MESSAGE:
 static void printUsage(const char *cmd_name)
 {
     printf("Sinopsis: %s [OPTIONS]\n"
@@ -82,23 +88,25 @@ void header(const char *msg)
     fprintf(stdout, "\e[33;1m%s\e[0m\n", msg);
 }
 
-/* ******************************************** */
-/* The main function */
+// ################################################################
+//
+// ################################################################
+// MAIN FUNCTION:
 int main(int argc, char *argv[])
 {
     const char *progName = basename(argv[0]);
 
-    /* by default, send probing to stdout */
+    // By default: send probing to stdout
     FILE *fout = stdout;
     soProbeOpen(stdout, 0, 0);
 
-    /* default values for command line options */
+    // Default values for command line options
     const char *infile = NULL;
     (void)infile; // to avoid warning
     const char *outfile = NULL;
     (void)outfile; // to avoid warning
 
-    /* process command line options */
+    // Processing command line options
     int opt;
     while ((opt = getopt(argc, argv, "i:o:O:P:A:R:nbga:r:h")) != -1)
     {
@@ -109,7 +117,7 @@ int main(int argc, char *argv[])
                 infile = optarg;
                 break;
             }
-            case 'o':          // set output file
+            case 'o': // set output file
             {
                 outfile = optarg;
                 if ((fout = fopen(outfile, "w")) == NULL)
@@ -119,12 +127,12 @@ int main(int argc, char *argv[])
                 }
                 break;
             }
-            case 'O':          /* set probbing file */
+            case 'O': // set probbing file
             {
                 soProbeFile(optarg);
                 break;
             }
-            case 'P':          /* set ID range to probing system */
+            case 'P': // Set ID range to probing system
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
@@ -138,7 +146,7 @@ int main(int argc, char *argv[])
                 soProbeSetIDs(lower, upper);
                 break;
             }
-            case 'A':          /* add IDs to probe conf */
+            case 'A': // Add IDs to probe configuration
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
@@ -152,7 +160,20 @@ int main(int argc, char *argv[])
                 soProbeAddIDs(lower, upper);
                 break;
             }
-            case 'R':          /* remove IDs from probe conf */
+            {
+                uint32_t lower, upper;
+                uint32_t cnt = 0;
+                if ( (sscanf(optarg, "%d%*[,-]%d %n", &lower, &upper, &cnt) != 2)
+                        or (cnt != strlen(optarg)) )
+                {
+                    fprintf(stderr, "%s: Bad argument to '-A' option.\n", basename(argv[0]));
+                    printUsage(basename(argv[0]));
+                    return EXIT_FAILURE;
+                }
+                soProbeAddIDs(lower, upper);
+                break;
+            }
+            case 'R': // Remove IDs fom probe configuration
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
@@ -166,22 +187,22 @@ int main(int argc, char *argv[])
                 soProbeRemoveIDs(lower, upper);
                 break;
             }
-            case 'n':    // set no pause mode
+            case 'n': // Set no pause mode
             {
                 pauseSim = noPause;
                 break;
             }
-            case 'b':  // set binary mode
+            case 'b': // Set binary mode
             {
                 soBinSetIDs(0, 999);
                 break;
             }
-            case 'g':  // set binary mode
+            case 'g': // Set binary mode
             {
                 soBinSetIDs(0, 0);
                 break;
             }
-            case 'a':          /* add IDs to probe conf */
+            case 'a': // Add IDs to probe configuration
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
@@ -195,7 +216,20 @@ int main(int argc, char *argv[])
                 soBinAddIDs(lower, upper);
                 break;
             }
-            case 'r':          /* remove IDs from probe conf */
+            {
+                uint32_t lower, upper;
+                uint32_t cnt = 0;
+                if ( (sscanf(optarg, "%d%*[,-]%d %n", &lower, &upper, &cnt) != 2)
+                        or (cnt != strlen(optarg)) )
+                {
+                    fprintf(stderr, "%s: Bad argument to '-A' option.\n", basename(argv[0]));
+                    printUsage(basename(argv[0]));
+                    return EXIT_FAILURE;
+                }
+                soBinAddIDs(lower, upper);
+                break;
+            }
+            case 'r': // Remove IDs from probe config.
             {
                 uint32_t lower, upper;
                 uint32_t cnt = 0;
@@ -223,10 +257,15 @@ int main(int argc, char *argv[])
         }
     }
 
-    /* set fout stream as no buffered */
+
+
+    // Set fout stream as no buffered
     setvbuf(fout, NULL, _IONBF, 0);
 
-    /* init test */
+    // ################################################################
+    // ################################################################
+    // TEST START:
+    // ###########
     banner(
         "=========================================\n" \
         "======= Starting the RDY module =========\n" \
@@ -240,7 +279,10 @@ int main(int argc, char *argv[])
      */
     for (int policy = SPN; policy < SRT; policy++)
     {
-        /* test rdyOpen */
+        // ##################################
+        // TEST rdyOpen: start the RDY module
+        // ##################################
+
         banner(
             "=========================================\n" \
             "================ Test rdyOpen ===========\n" \
@@ -251,13 +293,19 @@ int main(int argc, char *argv[])
         rdyOpen((RdySchedulingPolicy) policy);
         printf("rdyHead: %p\n", rdyHead);
 
-        /* test rdyPrint when RDY list is empty */
+        // Print the queue when it is empty
         header("Printing internal state in CSV mode");
         rdyPrint(stdout, true);
         header("Printing internal state in normal mode");
         rdyPrint(stdout);
 
-        /* test rdyInsert */
+
+
+        // ##########################################################
+        // TEST rdyInsert: add 4 processes with different burst times
+        // ##########################################################
+        // NOTE: Insert entries sorted by runTime (acording to the policy).
+
         banner(
             "=========================================\n" \
             "============== Test rdyInsert ===========\n" \
@@ -268,13 +316,22 @@ int main(int argc, char *argv[])
         rdyInsert(3, 4.2, 1.2);
         rdyInsert(4, 5.6, 3.1);
 
-        /* Print current internal state */
+        // Print current internal state
         header("Printing internal state in CSV mode");
         rdyPrint(stdout, true);
         header("Printing internal state in normal mode");
         rdyPrint(stdout);
 
-        /* test rdyRetrieve */
+
+
+
+        // ####################################
+        // TEST rdyRetrieve: "remove" processes
+        // ####################################
+        // NOTE: calling rdyRetrieve with a realistic
+        // current time so HRRN works!
+        // FORMULA: wait = curTime - queueTime
+
         banner(
             "=========================================\n" \
             "============ Test rdyRetrieve ===========\n" \
@@ -282,19 +339,25 @@ int main(int argc, char *argv[])
         );
         uint16_t retrieved_pid;
 
+        // rdyRetrieve expects the current time (double).
+        // IMPORTANT NOTE: This curTime is greater than all queue time values inserted above!
+        double curTime = 6.0;
         for (uint32_t i = 0; i < 5; i++)
         {
-            retrieved_pid = rdyRetrieve(i);
+            retrieved_pid = rdyRetrieve(curTime);
             printf("Retrieved pid: %u\n", retrieved_pid);
         }
 
-        /* Print current internal state */
+        // Print current internal state
         header("Printing internal state in CSV mode");
         rdyPrint(stdout, true);
         header("Printing internal state in normal mode");
         rdyPrint(stdout);
 
-        /* test rdyClose */
+        // ##############
+        // TEST rdyClose:
+        // ##############
+
         banner(
             "=========================================\n" \
             "============ Test rdyClose ==============\n" \
