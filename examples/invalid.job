@@ -1,0 +1,67 @@
+% ------------------------------------------------------------
+% INVALID JOBS - These should be rejected with error messages
+% ------------------------------------------------------------
+
+% ERROR: Job ID too short (7 digits)
+1234567;70.0;10000;10,5,10
+
+% ERROR: Job ID too long (9 digits)
+123456789;71.0;10000;10,5,10
+
+% ERROR: Job ID with non-hex character
+1234567G;72.0;10000;10,5,10
+
+% ERROR: Job ID with whitespace in middle
+1234 5678;73.0;10000;10,5,10
+
+% ERROR: Duplicate job ID
+12345678;74.0;10000;20,10,20
+
+% ERROR: Negative submission time
+11111111;-5.0;10000;10,5,10
+
+% ERROR: Submission time not ascending
+22222222;25.0;10000;10,5,10
+
+% ERROR: Multiple decimal points in submission time
+33333333;80..5;10000;10,5,10
+
+% ERROR: Memory size is zero
+44444444;80.0;0;10,5,10
+
+% ERROR: Memory size exceeds maximum (assuming max is 0x4000000)
+55555555;81.0;0x5000000;10,5,10
+
+% ERROR: Even number of bursts (2 bursts)
+66666666;82.0;10000;10,5
+
+% ERROR: Even number of bursts (4 bursts)
+77777777;83.0;10000;10,5,10,5
+
+% ERROR: Zero burst duration
+88888888;84.0;10000;10,0,10
+
+% ERROR: Negative burst duration
+99999999;85.0;10000;10,-5,10
+
+% ERROR: Too many bursts (exceeds JOB_MAX_BURSTS)
+AAAAAAAA;86.0;10000;1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21
+
+% ERROR: Missing semicolon after job ID
+BBBBBBBB 90.0;10000;10,5,10
+
+% ERROR: Missing semicolon after submission time
+CCCCCCCC;91.0 10000;10,5,10
+
+% ERROR: Missing semicolon after memory size
+DDDDDDDD;92.0;10000 10,5,10
+
+% ERROR: Extra data after burst profile
+EEEEEEEE;93.0;10000;10,5,10 garbage
+
+% ERROR: Missing burst profile entirely
+F0F0F0F0;94.0;10000;
+
+% ERROR: Burst profile with only commas
+E1E1E1E1;95.0;10000;,,
+

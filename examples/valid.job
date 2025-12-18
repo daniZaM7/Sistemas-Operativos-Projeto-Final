@@ -1,0 +1,27 @@
+% ------------------------------------------------------------
+% VALID JOBS - These should all parse successfully
+% ------------------------------------------------------------
+
+% Basic valid job with 3-burst profile
+12345678;0.0;50000;100,10,101
+
+% Job with hex prefix in memory size
+abcdef00;10.1;0x1000000;100,1,101,2,102,3,103
+
+% Job with single burst (odd number = 1)
+A0B1C2D3;10.2;0x4000000;1000
+
+% Job with 9-burst profile
+b1111111;22.1;13000000;22,11,122,21,222,31,322,41,422
+
+% Job with trailing whitespace before semicolons
+CAFEBABE;30.0  ;  100000  ;  5,2,5
+
+% Job with inline comment after burst profile
+DEADBEEF;40.5;200000;10,5,10 % this is a comment
+
+% Job ID with all zeros (edge case)
+00000000;50.0;10000;1
+
+% Job with maximum typical burst count
+FFFFFFFF;60.0;300000;1,2,3,4,5,6,7,8,9,10,11

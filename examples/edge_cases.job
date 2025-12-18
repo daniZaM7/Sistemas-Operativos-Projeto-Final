@@ -1,0 +1,27 @@
+% ------------------------------------------------------------
+% EDGE CASES
+% ------------------------------------------------------------
+
+% Blank lines (should be ignored)
+
+
+% Comment-only lines (should be ignored)
+% This is a comment
+
+% Leading whitespace before comment
+    % This comment has leading spaces
+
+% Multiple spaces between fields
+12341234    ;    100.0    ;    50000    ;    5  ,  2  ,  5
+
+% Very large memory size (but still valid)
+ABCD1234;110.0;0x3FFFFFF;100,50,100
+
+% Very small burst durations (but still positive)
+DCBA4321;120.0;1000;0.001,0.001,0.001
+
+% Job with floating point submission time
+98765432;125.5;2000;10,5,10
+
+% Job with large burst values
+87654321;130.0;5000;9999.99,8888.88,7777.77
