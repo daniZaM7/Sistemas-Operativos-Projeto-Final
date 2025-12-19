@@ -50,7 +50,7 @@ namespace group
         {
             swpPrint(fout, csv);
         }
-        if (which == SimPrintMemGlobal)
+        if (which & SimPrintMemGlobal)
         {
             memPrint(fout, MemPrintGlobal, csv);
         }
