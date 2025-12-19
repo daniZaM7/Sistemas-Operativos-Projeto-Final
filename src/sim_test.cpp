@@ -253,9 +253,11 @@ int main(int argc, char *argv[])
     fclose(f);
 
     banner("Test simTest");
+    uint32_t step = 0;
     do
     {
         fprintf(fout, "=================================================================\n");
+        fprintf(fout, "STEP: %u -----------------------------------------------\n", ++step);
         simPrint(fout, SimPrintAll | SimPrintMemOccupiedOnly, false);
     } while (simStep() == true);
 

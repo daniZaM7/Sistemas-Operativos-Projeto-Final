@@ -21,11 +21,11 @@ namespace group
         {
             if (simProcessorState[tmp].idle)
             {
-                fprintf(fout, "  proc [%u]: (idle)\n", tmp);
+                fprintf(fout, "  proc[%u]: (idle)\n", tmp);
             }
             else
             {
-                fprintf(fout, "  proc [%u]: PID %u\n", tmp, simProcessorState[tmp].pid);
+                fprintf(fout, "  proc[%u]: %u\n", tmp, simProcessorState[tmp].pid);
             }
         }
 

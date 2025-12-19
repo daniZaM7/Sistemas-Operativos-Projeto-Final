@@ -64,7 +64,7 @@ namespace group
                     {
                         *(double *)value = brst;
                     }
-                    
+
                 }
                 break;
             }

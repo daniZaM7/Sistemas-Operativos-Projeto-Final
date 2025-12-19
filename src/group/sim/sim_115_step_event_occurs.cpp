@@ -57,7 +57,7 @@ namespace group
 
             // If there are processors that are idle, the schedule a DISPATCH
             if (simIdleHead != SIM_UNDEF_INDEX) {
-                feqInsert(simTime, DISPATCH, pid);
+                feqInsert(simTime, DISPATCH, 0);
             }
 
             return;

@@ -36,23 +36,17 @@ namespace group
         PctProcessState st = ENDED;
         pctSet(pid, PctState, &st);
 
-        // Release memory used by the process
-        uint32_t memAddr;
-        pctGet(pid, PctMemAddr, &memAddr);
-        if (memAddr != PCT_UNDEF_ADDRESS) {
-            memFree(memAddr);
-            uint32_t undef = PCT_UNDEF_ADDRESS;
-            pctSet(pid, PctMemAddr, &undef);
+        // Pick next event
+        uint32_t pid_to_insert = rdyRetrieve(simTime);
+        if (pid_to_insert)
+        {
+            // feqInsert(simTime, ACTIVATE, pid_to_insert);
+            feqInsert(simTime, DISPATCH, cid);
+        }
+        else
+        {
+            feqInsert(simTime, DELETE, pid);
         }
 
-        // Update the job data - (finish time)
-        uint32_t jid;
-        pctGet(pid, PctJid, &jid);
-        double t = simTime;
-        jobSet(jid, JobFinishTime, &t);
-
-        // schedule an ACTIVATE event and a DISPATCH event at current time
-        feqInsert(simTime, ACTIVATE, 0);
-        feqInsert(simTime, DISPATCH, 0);
     }
 } // end of namespace group

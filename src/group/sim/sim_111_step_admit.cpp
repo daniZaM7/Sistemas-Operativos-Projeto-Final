@@ -42,7 +42,7 @@ namespace group
             if (simIdleHead != SIM_UNDEF_INDEX) {
                 // schedule a dispatch event at the current time
                 // the pid is passed as the event ID, though the scheduler will pick from RDY
-                feqInsert(simTime, DISPATCH, pid);
+                feqInsert(simTime, DISPATCH, 0);
             }
         } else {
             // case B: memory allocation failed
