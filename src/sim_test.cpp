@@ -235,11 +235,11 @@ int main(int argc, char *argv[])
 #define N 8
     uint32_t memSizes[N] = { 1, 1, 1, 1, 1, 1, 1, 1 };
     SimParameters simParameters = {
-        .processorCount = 2,
+        .processorCount = 3,
         .basePid = 1001,
         .maxPids = 20,
-        .swappingPolicy = FirstFit,
-        .schedulingPolicy = SPN,
+        .swappingPolicy = FirstBest,
+        .schedulingPolicy = HRRN,
         .memInitAddr = 0x100000,
         .memMinLogSize = 20,
         .memSizesCount = N,
@@ -247,7 +247,8 @@ int main(int argc, char *argv[])
     };
     simOpen(&simParameters);
 
-    FILE* f = fopen("examples/sim_test.job", "r");
+    // FILE* f = fopen("examples/loadBatch_testing/1.job", "r");
+    FILE* f = fopen("examples/simTesting/single_burst.job", "r");
     uint32_t maxMemSize = 1 << (simParameters.memMinLogSize + N-1);
     simLoadBatch(f, maxMemSize);
     fclose(f);

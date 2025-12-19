@@ -61,11 +61,6 @@ namespace group
 
     void feqInsert(double time, FeqEventType type, uint32_t xid)
     {
-        if (time < 0 || xid == 0)
-            throw Exception(EINVAL, __func__);
-        if (type < SUBMIT || type > DELETE)
-            throw Exception(EINVAL, __func__);
-
         /* Create node to insert */
         FeqNode* toInsert = feqEventCreate(time, type, xid);
         if (toInsert == NULL)
