@@ -10,16 +10,14 @@ namespace group
 {
     void simStepDispatch()
     {
-        // Check if RDY queue is empty
-        if (rdyHead == NULL)
+        // Return if no idle processors available
+        if (simIdleHead >= simProcessorCount)
             return;
 
-        // Retrieve a process from the RDY queue
         uint16_t pid = rdyRetrieve(simTime);
-
-        // Check if there are any idle processors
-        if (simIdleHead == SIM_UNDEF_INDEX)
-            return; // none found
+        // Return is there is no process
+        if (!pid)
+            return;
 
         // Get the older idle process from the list
         uint16_t cid = simIdleHead;
@@ -28,8 +26,8 @@ namespace group
         if (simIdleHead == simIdleTail)
         {
             // This was the only idle processor:
-            simIdleHead = SIM_UNDEF_INDEX;
-            simIdleTail = SIM_UNDEF_INDEX;
+            simIdleHead = simProcessorCount;
+            simIdleTail = simProcessorCount;
         }
         else
         {

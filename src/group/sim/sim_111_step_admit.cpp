@@ -39,7 +39,7 @@ namespace group
             rdyInsert(pid, simTime, burstDuration);
 
             // if there are idle processors, we must schedule a dispatch to run this process immediately
-            if (simIdleHead != SIM_UNDEF_INDEX) {
+            if (simIdleHead < simProcessorCount) {
                 // schedule a dispatch event at the current time
                 // the pid is passed as the event ID, though the scheduler will pick from RDY
                 feqInsert(simTime, DISPATCH, 0);

@@ -14,7 +14,7 @@ namespace group
         uint16_t pid = simProcessorState[cid].pid;
 
         // Adding processor to the sim idle list
-        if (simIdleHead == SIM_UNDEF_INDEX) {
+        if (simIdleHead >= simProcessorCount) {
 
             // list empty
             simIdleHead = cid;
@@ -37,16 +37,12 @@ namespace group
         pctSet(pid, PctState, &st);
 
         // Pick next event
-        uint32_t pid_to_insert = rdyRetrieve(simTime);
-        if (pid_to_insert)
+        if (!rdyIsEmpty())
         {
             // feqInsert(simTime, ACTIVATE, pid_to_insert);
-            feqInsert(simTime, DISPATCH, cid);
-        }
-        else
-        {
-            feqInsert(simTime, DELETE, pid);
+            feqInsert(simTime, DISPATCH, 0);
         }
 
+        feqInsert(simTime, DELETE, pid);
     }
 } // end of namespace group

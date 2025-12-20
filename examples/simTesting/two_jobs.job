@@ -1,0 +1,6 @@
+% Two jobs test - exercises idle processor handling
+% Job 1: starts at time 10, runs for 50 time units
+% Job 2: starts at time 10, should wait if only 1 processor
+
+12345678;10.0;0x100000;50
+abcdef00;10.0;0x200000;60

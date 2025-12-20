@@ -56,15 +56,7 @@ namespace group
                         is_last = true;
                     } 
 
-                    if (is_last)
-                    {
-                        *(double *)value = -brst;
-                    }
-                    else
-                    {
-                        *(double *)value = brst;
-                    }
-
+                    *(double *)value = is_last ? -brst : brst;
                 }
                 break;
             }
