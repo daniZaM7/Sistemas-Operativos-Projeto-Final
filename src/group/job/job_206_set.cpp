@@ -38,7 +38,7 @@ namespace group
                 throw Exception(EACCES, __func__);
             default:
                 throw Exception(EINVAL, __func__);
-        }        
+        }
     }
 
 } // end of namespace somm25nm

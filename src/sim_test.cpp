@@ -231,39 +231,73 @@ int main(int argc, char *argv[])
     // - this job requiring memory in the 3rd block,
     /* ============================================================================== */
 
-    banner("Starting the SIM and satellite modules");
-#define N 8
-    uint32_t memSizes[N] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-    SimParameters simParameters = {
-        .processorCount = 3,
+    printf("=== TEST: PID Exhaustion ===\n\n");
+
+    // Setup: Only 2 PIDs available (1001-1002)
+    uint32_t memSizes[] = {3};  // 3 blocks of 1MB each
+    SimParameters params = {
+        .processorCount = 1,
         .basePid = 1001,
-        .maxPids = 20,
+        .maxPids = 2,  // ONLY 2 PIDs!
         .swappingPolicy = FirstBest,
         .schedulingPolicy = HRRN,
         .memInitAddr = 0x100000,
-        .memMinLogSize = 20,
-        .memSizesCount = N,
+        .memMinLogSize = 20,  // 1MB blocks
+        .memSizesCount = 1,
         .memSizes = memSizes
     };
-    simOpen(&simParameters);
 
-    // FILE* f = fopen("examples/loadBatch_testing/1.job", "r");
-    FILE* f = fopen("examples/simTesting/single_burst.job", "r");
-    uint32_t maxMemSize = 1 << (simParameters.memMinLogSize + N-1);
+    printf("Configuration:\n");
+    printf("  Base PID: %u\n", params.basePid);
+    printf("  Max PIDs: %u\n", params.maxPids);
+    printf("  Available PIDs: %u to %u\n", params.basePid, params.basePid + params.maxPids - 1);
+    printf("\n");
+
+    simOpen(&params);
+
+    // Load batch with 3 jobs (more than available PIDs)
+    FILE* f = fopen("examples/simTesting/pid_exhaustion.job", "r");
+    if (!f) {
+        fprintf(stderr, "ERROR: Could not open test file\n");
+        return EXIT_FAILURE;
+    }
+
+    uint32_t maxMemSize = 1 << params.memMinLogSize;
     simLoadBatch(f, maxMemSize);
     fclose(f);
 
-    banner("Test simTest");
-    uint32_t step = 0;
-    do
-    {
-        fprintf(fout, "=================================================================\n");
-        fprintf(fout, "STEP: %u -----------------------------------------------\n", ++step);
-        simPrint(fout, SimPrintAll | SimPrintMemOccupiedOnly, false);
-    } while (simStep() == true);
+    printf("After loading batch:\n");
+    jobPrint(stdout, false);
+    feqPrint(stdout, false);
+    printf("\n");
 
-    banner("Close all modules and end the simulation");
-    simClose();
+    // Process SUBMIT events
+    printf("=== Processing SUBMIT events ===\n\n");
 
-    banner("Bye!");
+    int step = 0;
+    while (simStep(false)) {
+        step++;
+        printf("--- STEP %d (time=%.1f) ---\n", step, simTime);
+        pctPrint(stdout, false);
+        jobPrint(stdout, false);
+        printf("\n");
+
+        // Stop after processing all 3 SUBMIT events
+        if (step >= 3) break;
+    }
+
+    printf("\n=== FINAL STATE ===\n");
+    printf("Expected results:\n");
+    printf("  - Job 0x00000001: Process created (PID 1001)\n");
+    printf("  - Job 0x00000002: Process created (PID 1002)\n");
+    printf("  - Job 0x00000003: REJECTED (finish time set, no process created)\n\n");
+
+    printf("Actual results:\n");
+    jobPrint(stdout, false);
+    pctPrint(stdout, false);
+
+    simClose(true);
+
+    printf("\n=== TEST COMPLETE ===\n");
+    return EXIT_SUCCESS;
 }

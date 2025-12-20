@@ -15,23 +15,19 @@ namespace group
 {
     uint16_t pctNew(uint32_t jid)
     {
-        require(pctTable != PCT_UNDEF_TABLE, "PCT module must be open");
-        require(jid != 0, "jid must be valid");
-
-        // procura um PID livre, começaado em lastPid + 1, de forma circular
+        // Search for an available PID
         uint16_t attempts = 0;
         uint16_t pid;
 
         while (attempts < pctPidCount)
         {
-            // calcula o próximo PID de forma circular
+            // Circular search
             pid = pctPidBase + ((pctLastPid - pctPidBase + 1 + attempts) % pctPidCount);
             uint16_t index = pid - pctPidBase;
 
-            // Verifica se este slot está livre
+            // If slot is free
             if (pctTable[index] == NULL)
             {
-                // aloca un novo PctNode
                 PctNode *newNode = (PctNode*) malloc(sizeof(PctNode));
                 if (newNode == NULL)
                 {
@@ -50,6 +46,8 @@ namespace group
             attempts++;
         }
 
+        // Could not find an available PID
         throw Exception(EAGAIN, __func__);
+        // return 0;
     }
 } // end of namespace group

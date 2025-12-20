@@ -8,24 +8,18 @@ namespace group
 {
     void simStepSubmit(uint32_t jid)
     {
-        // tenta criar um novo processo na PCT
-        uint16_t pid;
-        try
+        uint16_t pid = pctNew(jid);
+        // No process available
+        if (pid == 0)
         {
-            pid = pctNew(jid);
-        }
-
-        catch (Exception &e)
-        {
-            // se não for possível criar o processo, marca job como finalizado
             jobSet(jid, JobFinishTime, &simTime);
             return;
         }
-        // altera estado NEW
+
+        // Process created, set state and schedule admission
         PctProcessState state = NEW;
         pctSet(pid, PctState, &state);
 
-        // agenda evento ADMIT para tempo atual
         feqInsert(simTime, ADMIT, pid);
     }
 } // end of namespace group

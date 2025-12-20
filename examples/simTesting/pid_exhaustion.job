@@ -1,0 +1,10 @@
+% Test: PID Exhaustion - Submit more jobs than available PIDs
+% Should reject jobs when PIDs run out
+
+% Submit 3 jobs at the same time (only 2 PIDs available)
+% Jobs require small memory so allocation succeeds
+% Expected: First 2 jobs create processes, 3rd is rejected
+
+00000001;10.0;0x100000;50
+00000002;10.0;0x100000;50
+00000003;10.0;0x100000;50
