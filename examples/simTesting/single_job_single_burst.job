@@ -1,0 +1,18 @@
+% Test 1: Single job, single CPU burst
+% Validates: basic flow from SUBMIT → ADMIT → DISPATCH → EXIT → DELETE
+
+aaaaa001;10.0;0x100000;50
+
+% ==== Sim params
+% uint32_t memSizes1[] = {2};  // 2 blocks of 1MB
+% SimParameters simParameters = {
+%     .processorCount = 1,
+%     .basePid = 1001,
+%     .maxPids = 10,
+%     .swappingPolicy = FirstBest,
+%     .schedulingPolicy = HRRN,
+%     .memInitAddr = 0x100000,
+%     .memMinLogSize = 20,  // 1MB
+%     .memSizesCount = 1,
+%     .memSizes = memSizes1
+% };

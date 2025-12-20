@@ -232,23 +232,23 @@ int main(int argc, char *argv[])
     /* ============================================================================== */
 
     banner("Starting the SIM and satellite modules");
-#define N 8
-    uint32_t memSizes[N] = { 1, 1, 1, 1, 1, 1, 1, 1 };
-    SimParameters simParameters = {
-        .processorCount = 2,
-        .basePid = 1001,
-        .maxPids = 20,
-        .swappingPolicy = FirstBest,
-        .schedulingPolicy = HRRN,
-        .memInitAddr = 0x100000,
-        .memMinLogSize = 20,
-        .memSizesCount = N,
-        .memSizes = memSizes
-    };
+#define N 1
+     uint32_t memSizes1[] = {2};  // 2 blocks of 1MB
+     SimParameters simParameters = {
+         .processorCount = 1,
+         .basePid = 1001,
+         .maxPids = 10,
+         .swappingPolicy = FirstBest,
+         .schedulingPolicy = HRRN,
+         .memInitAddr = 0x100000,
+         .memMinLogSize = 20,  // 1MB
+         .memSizesCount = N,
+         .memSizes = memSizes1
+     };
     simOpen(&simParameters);
 
     // FILE* f = fopen("examples/loadBatch_testing/1.job", "r");
-    FILE* f = fopen("examples/simTesting/1.job", "r");
+    FILE* f = fopen("examples/simTesting/single_job_with_io.job", "r");
     uint32_t maxMemSize = 1 << (simParameters.memMinLogSize + N-1);
     simLoadBatch(f, maxMemSize);
     fclose(f);

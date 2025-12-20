@@ -1,0 +1,19 @@
+% Test 3: Two jobs submitted at different times
+% Validates: Jobs run sequentially, no interference
+
+ccccc003;10.0;0x100000;25
+ddddd004;50.0;0x200000;30
+
+% === SIM params
+% uint32_t memSizes3[] = {1, 1};  // 1x1MB, 1x2MB
+% SimParameters params3 = {
+%     .processorCount = 1,
+%     .basePid = 1001,
+%     .maxPids = 10,
+%     .swappingPolicy = FirstBest,
+%     .schedulingPolicy = HRRN,
+%     .memInitAddr = 0x100000,
+%     .memMinLogSize = 20,
+%     .memSizesCount = 2,
+%     .memSizes = memSizes3
+% };

@@ -10,61 +10,50 @@ namespace group
 {
     void simStepEventOccurs(uint16_t pid)
     {
-
-        /*
-         * Handle EVENT_OCCURS cases:
-         *  -> S_BLOCKED: process was blocked and swapped out. Unblock it in SWP
-         * and set to S_READY (NOTE: it is still swapped out! Cannot run immediately).
-         *
-         *  -> BLOCKED: process was blocked and in the memory. Set it to READY, insert into RDY
-         * and schedule DISPATCH if a processor is in idle.
-         *
-         * ANY OTHER STATE IS INVALID FOR EVENT_OCCURS. It will raise EPERM.
-         */
-
+        // Get current process state
         PctProcessState state;
         pctGet(pid, PctState, &state);
 
-        if (state == S_BLOCKED) {
-
-            // Unblock swapped out blocked process in the SWP
+        // Update state to READY (from BLOCKED or S_BLOCKED)
+        if (state == READY)
+        {
+            // continue
+        }
+        else if (state == BLOCKED)
+        {
+            state = READY;
+            pctSet(pid, PctState, &state);
+        }
+        else if (state == S_BLOCKED)
+        {
+            state = S_READY;
             swpUnblock(pid);
-
-            // Update process state to suspended ready
-            PctProcessState newState = S_READY;
-            pctSet(pid, PctState, &newState);
-
-            return;
+            pctSet(pid, PctState, &state);
+        }
+        else
+        {
+            throw Exception(EPERM, __func__);
         }
 
-        if (state == BLOCKED) {
+        // Get job ID
+        uint32_t jid;
+        pctGet(pid, PctJid, &jid);
 
-            // Move to READY and insert into RDY
-            PctProcessState newState = READY;
-            pctSet(pid, PctState, &newState);
+        // Get next CPU burst duration
+        double burstDuration;
+        jobGet(jid, JobNextBurstDuration, &burstDuration);
 
-            // Get the job id (ie, jid) and the next CPU burst time
-            uint32_t jid;
+        // Take absolute value (last burst is negative)
+        burstDuration = (burstDuration < 0) ? -burstDuration : burstDuration;
 
-            pctGet(pid, PctJid, &jid);
-
-            double burstDuration;
-
-            jobGet(jid, JobNextBurstDuration, &burstDuration);
-
-            // Insert into the READY queue
+        if (state == READY)
+        {
             rdyInsert(pid, simTime, burstDuration);
 
-            // If there are processors that are idle, the schedule a DISPATCH
-            if (simIdleHead != SIM_UNDEF_INDEX) {
+            // Schedule DISPATCH if there are idle processors
+            if (simIdleHead < simProcessorCount)
                 feqInsert(simTime, DISPATCH, 0);
-            }
-
-            return;
         }
-
-        // otherwise, this event is not allowed in current state
-        throw Exception(EPERM, __func__);
     }
 } // end of namespace group
 

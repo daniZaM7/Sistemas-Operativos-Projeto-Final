@@ -1,0 +1,20 @@
+% Test 4: Two jobs at same time, one processor
+% Validates: Second job waits in RDY queue
+% Expected: Job eeeee005 runs first (shorter burst - SPN/HRRN policy)
+
+eeeee005;10.0;0x100000;20
+fffff006;10.0;0x200000;50
+
+% === SIM params
+% uint32_t memSizes4[] = {1, 1};  // 1x1MB, 1x2MB
+% SimParameters params4 = {
+%     .processorCount = 1,  // ONE processor - jobs must queue
+%     .basePid = 1001,
+%     .maxPids = 10,
+%     .swappingPolicy = FirstBest,
+%     .schedulingPolicy = HRRN,
+%     .memInitAddr = 0x100000,
+%     .memMinLogSize = 20,
+%     .memSizesCount = 2,
+%     .memSizes = memSizes4
+% };

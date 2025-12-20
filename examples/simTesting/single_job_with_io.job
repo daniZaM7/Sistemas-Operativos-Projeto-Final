@@ -1,0 +1,18 @@
+% Test 2: Single job with CPU-IO-CPU bursts
+% Validates: WAIT_EVENT, BLOCKED state, EVENT_OCCURS
+
+bbbbb002;10.0;0x100000;30,5,40
+
+% === SIM params
+% uint32_t memSizes2[] = {2};
+% SimParameters params2 = {
+%     .processorCount = 1,
+%     .basePid = 1001,
+%     .maxPids = 10,
+%     .swappingPolicy = FirstBest,
+%     .schedulingPolicy = HRRN,
+%     .memInitAddr = 0x100000,
+%     .memMinLogSize = 20,
+%     .memSizesCount = 1,
+%     .memSizes = memSizes2
+% };
