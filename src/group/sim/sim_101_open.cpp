@@ -9,46 +9,33 @@ namespace group
 {
     void simOpen(SimParameters *param)
     {
-        // inicializa a simulação e os módulos satélite
         simTime = 0.0;
+        simProcessorCount = param->processorCount;
+        simProcessorState =
+            (SimProcessorState*)malloc(simProcessorCount * sizeof(SimProcessorState));
 
-        // se o parâmetro for diferente de NULL, inicializa os módulos
-        if (param != NULL)
+        if (simProcessorState == NULL)
+            throw Exception(ENOMEM, __func__);
+
+        // Initialized idle processors list
+        simIdleHead = 0;
+        simIdleTail = simProcessorCount - 1;
+
+        for (uint32_t i = 0; i < simProcessorCount; i++)
         {
-            // ajusta o número de processadores
-            simProcessorCount = param->processorCount;
-
-            // aloca o estado dos processadores
-            simProcessorState = (SimProcessorState*)malloc(simProcessorCount * sizeof(SimProcessorState));
-            if (simProcessorState == NULL)
-                throw Exception(ENOMEM, __func__);
-
-            // inicializa o estado dos processadores
-            for (uint32_t i = 0; i < simProcessorCount; i++)
-            {
-                simProcessorState[i].idle = true;
-                simProcessorState[i].next = (i + 1 < simProcessorCount) ? i + 1 : simProcessorCount;
-            }
-
-            // inicializa a lista de processadores ociosos
-            simIdleHead = 0;
-            simIdleTail = simProcessorCount - 1;
-
-            // inicializa os módulos satélite
-            jobOpen();
-            pctOpen(param->basePid, param->maxPids);
-            feqOpen();
-            rdyOpen(param->schedulingPolicy);
-            swpOpen(param->swappingPolicy);
-            memOpen(param->memInitAddr, param->memMinLogSize, param->memSizes, param->memSizesCount);
+            simProcessorState[i].idle = true;
+            simProcessorState[i].next = i + 1;
         }
-        else
-        {
-            // se o parâmetro for NULL, define valores padrão
-            simProcessorCount = 0;
-            simProcessorState = NULL;
-            simIdleHead = simProcessorCount;
-            simIdleTail = simProcessorCount;
-        }
+
+        // Initialize satellite modules
+        jobOpen();
+        pctOpen(param->basePid, param->maxPids);
+        feqOpen();
+        rdyOpen(param->schedulingPolicy);
+        swpOpen(param->swappingPolicy);
+        memOpen(param->memInitAddr,
+                param->memMinLogSize,
+                param->memSizes,
+                param->memSizesCount);
     }
 } // end of namespace group
