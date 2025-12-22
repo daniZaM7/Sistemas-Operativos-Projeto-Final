@@ -1,9 +1,9 @@
 % Test 9: Three jobs with different arrival times and I/O patterns
 % Validates: Complex interleaving of events
 
-nnnnn014;10.0;0x100000;15,10,20
-ooooo015;15.0;0x200000;25
-ppppp016;20.0;0x100000;30,5,10
+aaaaa014;10.0;0x100000;15,10,20
+bbbbb015;15.0;0x200000;25
+ccccc016;20.0;0x100000;30,5,10
 
 % === SIM params
 % uint32_t memSizes9[] = {2, 1};  // 2x1MB, 1x2MB

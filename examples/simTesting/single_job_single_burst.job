@@ -1,7 +1,7 @@
 % Test 1: Single job, single CPU burst
 % Validates: basic flow from SUBMIT → ADMIT → DISPATCH → EXIT → DELETE
 
-aaaaa001;10.0;0x100000;50
+aaaaa001;10.0;0x110000;50
 
 % ==== Sim params
 % uint32_t memSizes1[] = {2};  // 2 blocks of 1MB

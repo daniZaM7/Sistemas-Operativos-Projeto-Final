@@ -58,6 +58,10 @@ namespace group
             // Insert into ready
             double burstDuration;
             jobGet(jid, JobNextBurstDuration, &burstDuration);
+
+            // Take absolute value (last burst is negative)
+            burstDuration = (burstDuration < 0) ? -burstDuration : burstDuration;
+
             rdyInsert(pid, simTime, burstDuration);
 
             // Dispatch if there is an idle processor available

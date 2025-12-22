@@ -219,7 +219,7 @@ int main(int argc, char *argv[]) {
 
   banner("Starting the SIM and satellite modules");
 #define N 3
-  uint32_t memSizes[] = {2, 1, 1};  // 2x1MB, 1x2MB, 1x4MB
+  uint32_t memSizes[] = {1, 2, 1};  // 2x1MB, 1x2MB, 1x4MB
   SimParameters simParameters = {
       .processorCount = 1,
       .basePid = 1001,

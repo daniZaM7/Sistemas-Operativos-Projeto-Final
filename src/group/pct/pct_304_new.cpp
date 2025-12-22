@@ -16,17 +16,16 @@ namespace group
     uint16_t pctNew(uint32_t jid)
     {
         // Search for an available PID
-        uint16_t attempts = 0;
+
+        // Following is a linear search producing results similar to those observed
+        // in the binary implementation
         uint16_t pid;
 
-        while (attempts < pctPidCount)
+        for (uint16_t i = 0; i < pctPidCount; i++)
         {
-            // Circular search
-            pid = pctPidBase + ((pctLastPid - pctPidBase + 1 + attempts) % pctPidCount);
-            uint16_t index = pid - pctPidBase;
-
+            pid = pctPidBase + i;
             // If slot is free
-            if (pctTable[index] == NULL)
+            if (pctTable[i] == NULL)
             {
                 PctNode *newNode = (PctNode*) malloc(sizeof(PctNode));
                 if (newNode == NULL)
@@ -37,14 +36,43 @@ namespace group
                 newNode->jid = jid;
                 newNode->memAddr = PCT_UNDEF_ADDRESS;
                 newNode->state = NEW;
-                pctTable[index] = newNode;
+                pctTable[i] = newNode;
                 pctLastPid = pid;
 
                 return pid;
             }
-
-            attempts++;
         }
+        // Following is a circular search in line with the behavior described in the
+        // documentation. It has been commented out due to not conforming with the expected
+        // output
+
+        // uint16_t attempts = 0;
+        // while (attempts < pctPidCount)
+        // {
+        //     // Circular search
+        //     pid = pctPidBase + ((pctLastPid - pctPidBase + 1 + attempts) % pctPidCount);
+        //     uint16_t index = pid - pctPidBase;
+        //
+        //     // If slot is free
+        //     if (pctTable[index] == NULL)
+        //     {
+        //         PctNode *newNode = (PctNode*) malloc(sizeof(PctNode));
+        //         if (newNode == NULL)
+        //         {
+        //             throw Exception(errno, __func__);
+        //         }
+        //
+        //         newNode->jid = jid;
+        //         newNode->memAddr = PCT_UNDEF_ADDRESS;
+        //         newNode->state = NEW;
+        //         pctTable[index] = newNode;
+        //         pctLastPid = pid;
+        //
+        //         return pid;
+        //     }
+        //
+        //     attempts++;
+        // }
 
         // Could not find an available PID
         throw Exception(EAGAIN, __func__);

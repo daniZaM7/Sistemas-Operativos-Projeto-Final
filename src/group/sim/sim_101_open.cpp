@@ -9,6 +9,8 @@ namespace group
 {
     void simOpen(SimParameters *param)
     {
+        if (param->processorCount == 0)
+            return;
         simTime = 0.0;
         simProcessorCount = param->processorCount;
         simProcessorState =
