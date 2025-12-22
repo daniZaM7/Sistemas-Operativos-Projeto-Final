@@ -39,7 +39,6 @@ namespace group
         // Pick next event
         if (!rdyIsEmpty())
         {
-            // feqInsert(simTime, ACTIVATE, pid_to_insert);
             feqInsert(simTime, DISPATCH, 0);
         }
 

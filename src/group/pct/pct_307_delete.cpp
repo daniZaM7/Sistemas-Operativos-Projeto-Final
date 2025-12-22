@@ -14,9 +14,6 @@ namespace group
 {
     void pctDelete(uint16_t pid)
     {
-        require(pctTable != PCT_UNDEF_TABLE, "PCT module must be open");
-        require(pid >= pctPidBase && pid < pctPidBase + pctPidCount, "Invalid PID");
-
         uint16_t index = pid - pctPidBase;
 
         if (pctTable[index] == NULL)
@@ -24,7 +21,7 @@ namespace group
             throw Exception(EINVAL, __func__);
         }
 
-        // liberta a memória associada ao processo
+        // Free memory associated with the process
         free(pctTable[index]);
         pctTable[index] = NULL;
     }

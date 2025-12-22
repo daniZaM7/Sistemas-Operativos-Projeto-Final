@@ -24,7 +24,11 @@ namespace group
         }
 
         // Delete process from PCT
-        pctDelete(pid);
+         pctDelete(pid);
+ 
+         // Activate a suspended process if possible
+         if (!swpIsEmpty())
+             feqInsert(simTime, ACTIVATE, 0);
     }
 } // end of namespace group
 

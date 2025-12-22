@@ -14,18 +14,14 @@ namespace group
 {
     void pctOpen(uint16_t base, uint16_t cnt)
     {
-        require(base > 0, "base must be greater than zero");
-        require(cnt > 0, "cnt must be greater than zero");
-        require(pctTable == PCT_UNDEF_TABLE, "PCT module must be closed");
-
-        // aloca o array de ponteiros para nós da tabela de processos
+        // Allocate the array of pointers
         pctTable = (PctNode**) malloc(cnt * sizeof(PctNode*));
         if (pctTable == NULL)
         {
             throw Exception(errno, __func__);
         }
 
-        // inicializa todos os ponteiros como NULL (indica portanto slots vazios)
+        // Initialize all to NULL (empty slots)
         for (uint16_t i = 0; i < cnt; i++)
         {
             pctTable[i] = NULL;

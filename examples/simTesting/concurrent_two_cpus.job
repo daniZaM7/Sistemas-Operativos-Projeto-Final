@@ -1,8 +1,8 @@
 % Test 5: Two jobs at same time, two processors
 % Validates: Both jobs run in parallel
 
-ggggg007;10.0;0x100000;40
-hhhhh008;10.0;0x200000;60
+aaaaa007;10.0;0x100000;40
+bbbbb008;10.0;0x200000;60
 
 % === SIM params
 % uint32_t memSizes5[] = {1, 1};  // 1x1MB, 1x2MB

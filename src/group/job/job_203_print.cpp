@@ -26,7 +26,7 @@ namespace group
             jobPrintHuman(fout);
         }
     }
-    
+
     // Print CSV Formatted
     static void jobPrintCSV(FILE *fout)
     {
@@ -42,7 +42,7 @@ namespace group
                 // Print Finish Time
                 // If finishTime is undefined, print "UNDEF"
                 if (curr_job->finishTime == JOB_UNDEF_TIME)
-                {    
+                {
                     fprintf(fout, "UNDEF;");
                 }
                 // Else, print finishTime
@@ -65,7 +65,7 @@ namespace group
                     if(i > 0)
                     {
                         fprintf(fout, ",");
-                    
+
                     }
                     fprintf(fout, "%.1f", curr_job->bursts[i]);
                 }
@@ -75,7 +75,7 @@ namespace group
 
     // Print Human Formatted
     static void jobPrintHuman(FILE *fout)
-    {   
+    {
         // Print Header
         fprintf(fout, "\nJOB module internal state:\n");
         // Check if empty
@@ -101,7 +101,7 @@ namespace group
                     fprintf(fout, "  Finish time: %.1f\n", curr_job->finishTime);
                 }
                 // Print memSize
-                fprintf(fout, "  Memory size: %u/0x%05x\n", curr_job->memSize, curr_job->memSize);
+                fprintf(fout, "  Memory size: %u/0x%04x\n", curr_job->memSize, curr_job->memSize);
                 // Print nextBurstIndex
                 fprintf(fout, "  Next burst index: %u\n", curr_job->nextBurstIndex);
                 // Print Profile
@@ -126,7 +126,7 @@ namespace group
                 }
                 fprintf(fout, "\n");
             }
-        }        
+        }
     }
 // ================================================================================== //
 

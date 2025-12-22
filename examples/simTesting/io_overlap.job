@@ -1,8 +1,7 @@
 % Test 7: Job with I/O allows other job to run
-% Validates: When kkkkk011 blocks, lllll012 can use the CPU
 
-kkkkk011;10.0;0x100000;20,30,25
-lllll012;10.0;0x200000;40
+aaaaa011;10.0;0x100000;20,30,25
+bbbbb012;10.0;0x200000;40
 
 % === SIM params
 % uint32_t memSizes7[] = {1, 1};

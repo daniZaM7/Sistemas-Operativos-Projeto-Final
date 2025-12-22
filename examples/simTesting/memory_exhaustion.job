@@ -2,8 +2,8 @@
 % Validates: Second job goes to SWP queue, swaps in after first exits
 % Job iiiii needs 1MB, jjjjj needs 2MB, only 2MB total available
 
-iiiii009;10.0;0x100000;30
-jjjjj010;10.0;0x200000;40
+aaaaa009;10.0;0x100000;30
+aaaaa010;10.0;0x200000;40
 
 % === SIM params
 % uint32_t memSizes6[] = {1, 1};  // Total 3MB, but jobs need 1MB+2MB

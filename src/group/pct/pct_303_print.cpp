@@ -19,8 +19,8 @@ namespace group
             case RUNNING: return "RUNNING";
             case BLOCKED: return "BLOCKED";
             case READY: return "READY";
-            case S_BLOCKED: return "S_BLOCKED";
-            case S_READY: return "S_READY";
+            case S_BLOCKED: return "SUSPENDED_BLOCKED";
+            case S_READY: return "SUSPENDED_READY";
             case ENDED: return "ENDED";
             default: return "UNKNOWN";
         }
