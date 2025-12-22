@@ -7,29 +7,24 @@
 
 namespace group
 {
+    // Try to activate processes from SWP to RDY - prefer non-blocked
     void simStepActivate()
     {
-        // tenta ativar processos da SWP para a MEM
-        // Prioridade aos nao bloqueados
-
-        // verifica se ha processos na SWP
-        if (swpHead == NULL)
+        // No processes to activate
+        if (swpIsEmpty())
             return;
 
-        // verifica o maior bloco livre na MEM
+        // Check available memory
         uint32_t sizeAvailable = memBiggestFreeBlock();
-
         if (sizeAvailable == 0)
-            throw Exception(ENOMEM, __func__) ; // sem memoria disponivel
+            throw Exception(ENOMEM, __func__) ;
 
-        // tenta obter um processo da SWP nao bloqueado
+        // Get a process from SWP - first try not blocked only then blocked
         uint16_t pid = swpRetrieve(sizeAvailable, false);
-
-        // se nao encontrar processo nao bloqueado, tenta bloqueado
         if (pid == 0)
             pid = swpRetrieve(sizeAvailable, true);
 
-        // se nao encontrar nenhum processo, retorna
+        // No process found
         if (pid == 0)
             return;
 
@@ -41,55 +36,40 @@ namespace group
         uint32_t memSize;
         jobGet(jid, JobMemSize, &memSize);
 
-        // Tenta alocar memoria
+        // Try to allocate memory for process
         uint32_t memAddr = memAlloc(pid, memSize);
-
-        if (memAddr != 0)
+        if (memAddr == 0)
         {
-            // memoria alocada com sucesso
-            pctSet(pid, PctMemAddr, &memAddr);
+            throw Exception(ENOMEM, __func__);
+        }
 
-            // obtem o estado do processo
-            PctProcessState state;
-            pctGet(pid, PctState, &state);
+        // Memory allocation was successful
+        pctSet(pid, PctMemAddr, &memAddr);
+        PctProcessState state;
+        pctGet(pid, PctState, &state);
 
-            // atualiza o estado do processo
-            if (state == S_READY)
+        // Update process state
+        if (state == S_READY)
+        {
+
+            state = READY;
+            pctSet(pid, PctState, &state);
+
+            // Insert into ready
+            double burstDuration;
+            jobGet(jid, JobNextBurstDuration, &burstDuration);
+            rdyInsert(pid, simTime, burstDuration);
+
+            // Dispatch if there is an idle processor available
+            if (simIdleHead < simProcessorCount)
             {
-
-                state = READY;
-                pctSet(pid, PctState, &state);
-
-                // obtem a duracao do proximo burst de CPU
-                double burstDuration;
-                jobGet(jid, JobNextBurstDuration, &burstDuration);
-
-                // insere o processo na fila de prontos
-                rdyInsert(pid, simTime, burstDuration);
-
-                // se houver processadores ociosos, agenda um DISPATCH
-                if (simIdleHead < simProcessorCount)
-                {
-                    feqInsert(simTime, DISPATCH, 0);
-                }
-            }
-            else if (state == S_BLOCKED)
-            {
-                // processo estava suspenso bloqueado - passa para BLOQUEADO
-                state = BLOCKED;
-                pctSet(pid, PctState, &state);
-                // processo permanece bloqueado, nao e necessario dispatch
+                feqInsert(simTime, DISPATCH, 0);
             }
         }
-        else
+        else if (state == S_BLOCKED)
         {
-            // falha na alocacao de memoria - devolve processo para a fila SWP
-            PctProcessState state;
-            pctGet(pid, PctState, &state);
-            bool blocked = (state == S_BLOCKED);
-
-            // reinsere o processo na SWP
-            swpInsert(pid, memSize, blocked);
+            state = BLOCKED;
+            pctSet(pid, PctState, &state);
         }
     }
 } // end of namespace group

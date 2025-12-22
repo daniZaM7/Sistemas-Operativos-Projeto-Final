@@ -219,22 +219,22 @@ int main(int argc, char *argv[]) {
 
   banner("Starting the SIM and satellite modules");
 #define N 3
-  uint32_t memSizes[] = {3};  // 3 blocks of 1MB each
+  uint32_t memSizes[] = {2, 1, 1};  // 2x1MB, 1x2MB, 1x4MB
   SimParameters simParameters = {
       .processorCount = 1,
       .basePid = 1001,
-      .maxPids = 3,  // ONLY 2 PIDs!
-      .swappingPolicy = FirstBest,
+      .maxPids = 10,
+      .swappingPolicy = FirstFit,
       .schedulingPolicy = HRRN,
       .memInitAddr = 0x100000,
       .memMinLogSize = 20,  // 1MB blocks
-      .memSizesCount = 1,
+      .memSizesCount = N,
       .memSizes = memSizes
   };
   simOpen(&simParameters);
 
   // FILE* f = fopen("examples/loadBatch_testing/1.job", "r");
-  FILE *f = fopen("examples/simTesting/pid_exhaustion.job", "r");
+  FILE *f = fopen("examples/simTesting/stress_test.job", "r");
   uint32_t maxMemSize = 1 << (simParameters.memMinLogSize + N - 1);
   simLoadBatch(f, maxMemSize);
   fclose(f);
@@ -248,7 +248,7 @@ int main(int argc, char *argv[]) {
     fprintf(fout, "STEP: %u -----------------------------------------------\n",
             ++step);
     // fprintf(fout, "LAST PID: %u", pctLastPid);
-    simPrint(fout, SimPrintAll | SimPrintMemOccupiedOnly, false);
+    simPrint(fout, SimPrintAll | SimPrintMemOccupiedOnly | SimPrintMemFreeOnly, false);
   } while (simStep() == true);
 
   banner("Close all modules and end the simulation");

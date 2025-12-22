@@ -1,11 +1,11 @@
 % Test 10: Five jobs at once, tests scheduling policies and memory management
 % Mix of short and long jobs, different memory requirements
 
-qqqqq017;10.0;0x100000;15
-rrrrr018;10.0;0x200000;50,5,30
-sssss019;10.0;0x100000;25
-ttttt020;12.0;0x400000;40
-uuuuu021;12.0;0x200000;20,10,15
+aaaaa017;10.0;0x100000;15
+bbbbb018;10.0;0x200000;50,5,30
+ccccc019;10.0;0x100000;25
+ddddd020;12.0;0x400000;40
+eeeee021;12.0;0x200000;20,10,15
 
 % === SIM params
 % uint32_t memSizes10[] = {2, 1, 1};  // 2x1MB, 1x2MB, 1x4MB
