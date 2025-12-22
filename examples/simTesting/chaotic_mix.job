@@ -1,0 +1,20 @@
+% Chaotic Mixed Test
+% Random mix of everything - sizes, timings, burst patterns
+% General stress test
+
+% Job id ; Submission time ; Memory size ; Burst profile
+dddddd10;0.5;0x180000;25,5,15,10,20,3,18         % 1.5MB, irregular bursts
+dddddd11;1.3;0x280000;40                          % 2.5MB
+dddddd12;2.7;0x120000;8,2,12,4,6,1,9             % ~1.1MB, many bursts
+dddddd13;4.2;0x480000;100,15,80                   % ~4.5MB
+dddddd14;5.8;0x90000;15,8,20,12,10               % ~576KB
+dddddd15;7.1;0x350000;60,20,40,15,35             % ~3.3MB
+dddddd16;9.4;0x150000;30,5,25,10,20              % ~1.3MB
+dddddd17;11.6;0x420000;70,25,65                   % ~4.1MB
+dddddd18;13.9;0xD0000;18,3,22,7,15,5,12          % ~832KB
+dddddd19;16.3;0x580000;90,30,85                   % ~5.5MB
+dddddd1a;19.8;0x1A0000;35,12,28,8,24             % ~1.6MB
+dddddd1b;22.5;0x380000;55,18,50,20,45            % ~3.5MB
+dddddd1c;25.1;0x2C0000;75,22,70,18,65            % ~2.75MB
+dddddd1d;28.7;0x4F0000;110,35,105                 % ~4.9MB
+dddddd1e;32.4;0x140000;28,9,32,11,25             % ~1.25MB

@@ -1,0 +1,18 @@
+% High Memory Pressure Test
+% Tests allocation failures and swapping with many processes
+% Total memory: 8MB (configured in test parameters)
+% All jobs arrive quickly and compete for memory
+
+% Job id ; Submission time ; Memory size ; Burst profile
+aaaaa001;0.0;0x100000;50,10,50           % 1MB, 3 bursts
+aaaaa002;0.0;0x200000;60,5,40,10,30      % 2MB, 5 bursts
+aaaaa003;0.0;0x100000;40                  % 1MB, 1 burst
+aaaaa004;1.0;0x400000;100                 % 4MB, 1 burst (should cause issues)
+aaaaa005;1.0;0x200000;30,15,30,15,30     % 2MB, 5 bursts
+aaaaa006;2.0;0x100000;25,5,25,5,25       % 1MB, 5 bursts
+aaaaa007;2.0;0x400000;80,10,80           % 4MB, 3 bursts (heavy memory)
+aaaaa008;3.0;0x200000;20,10,20,10,20     % 2MB, 5 bursts
+aaaaa009;3.0;0x100000;15                  % 1MB, 1 burst
+aaaaa00a;5.0;0x400000;120                 % 4MB, 1 burst (late arrival)
+aaaaa00b;5.0;0x200000;35,5,35            % 2MB, 3 bursts
+aaaaa00c;7.0;0x100000;10,5,10,5,10,5,10  % 1MB, 7 bursts (many I/O)

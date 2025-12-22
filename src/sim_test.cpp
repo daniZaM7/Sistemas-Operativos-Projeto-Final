@@ -223,7 +223,7 @@ int main(int argc, char *argv[]) {
   SimParameters simParameters = {
       .processorCount = 1,
       .basePid = 1001,
-      .maxPids = 10,
+      .maxPids = 11,
       .swappingPolicy = FirstFit,
       .schedulingPolicy = HRRN,
       .memInitAddr = 0x100000,
@@ -234,7 +234,7 @@ int main(int argc, char *argv[]) {
   simOpen(&simParameters);
 
   // FILE* f = fopen("examples/loadBatch_testing/1.job", "r");
-  FILE *f = fopen("examples/simTesting/stress_test.job", "r");
+  FILE *f = fopen("examples/simTesting/swapping_stress.job", "r");
   uint32_t maxMemSize = 1 << (simParameters.memMinLogSize + N - 1);
   simLoadBatch(f, maxMemSize);
   fclose(f);

@@ -1,0 +1,17 @@
+% Awkward Memory Sizes Test
+% Memory sizes that require larger blocks than expected
+% Tests buddy system allocation edge cases
+
+% Job id ; Submission time ; Memory size ; Burst profile
+dddddd01;0.0;1048577;50                  % Just over 1MB - needs 2MB
+dddddd02;0.0;2097153;60                  % Just over 2MB - needs 4MB
+dddddd03;1.0;524289;30                   % Just over 512KB - needs 1MB
+dddddd04;1.0;1572864;40                  % 1.5MB - needs 2MB
+dddddd05;2.0;3145728;70                  % 3MB - needs 4MB
+dddddd06;2.0;786432;25                   % 768KB - needs 1MB
+dddddd07;3.0;2621440;80                  % 2.5MB - needs 4MB (or 3MB?)
+dddddd08;3.0;1310720;35,10,35            % 1.25MB - needs 2MB
+dddddd09;4.0;4194305;90                  % Just over 4MB - needs 8MB
+dddddd0a;5.0;1048576;45                  % Exactly 1MB
+dddddd0b;5.0;2097152;55                  % Exactly 2MB
+dddddd0c;6.0;4194304;100                 % Exactly 4MB
